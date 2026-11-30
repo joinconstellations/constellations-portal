@@ -12,12 +12,19 @@
     "nextLabel": "December’s theme?",
     "nextTitle": null,
     "eventsNote": null,
-    "gatheringNote": {
+    "gatheringNote": [{
+      "ends": "2026-12-03T05:00:00Z",
       "title": "Bethesda Game Night · Wednesday, December 2 · Only a few spots left",
       "body": "A small gathering in Bethesda from 6:00 to 7:30 p.m., with low-pressure games, light refreshments and new friends. Come to play, or just to talk. For this one, please don’t RSVP in the portal. Email us to save your spot.",
       "cta": "Email member@joinconstellations.com to RSVP →",
       "url": "mailto:member@joinconstellations.com?subject=Bethesda%20Game%20Night%20RSVP"
-    },
+    }, {
+      "ends": "2027-01-23T19:00:00Z",
+      "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23 · Limited space, so hurry!",
+      "body": "A Harrington Matchmaking talent show in Kensington, 2:00 to 5:00 p.m. Take the stage for a two-minute spotlight, or come to watch, cheer and meet new people. Member codes on Eventbrite: CONSTELLATIONSFREE for a free Audience Ticket, and CONSTELLATIONS50 for half off a Spotlight Performance ticket. Please note: the venue is not wheelchair or Metro accessible.",
+      "cta": "Get your ticket on Eventbrite →",
+      "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501"
+    }],
     "referral": null,
     "referralSaved": {
       "label": "Referral fees",
