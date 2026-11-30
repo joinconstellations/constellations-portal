@@ -121,9 +121,7 @@ html.cst-no-gatherings a.nvx-door[href="/c/events"] {
    built to be switched off that way. Do that when home.js is next edited, and
    delete this block. */
 
-#cst-ev .gnote {
-  display: none !important;
-}
+/* Rule removed 29 Nov 2026: home.js has gatheringNote: null, and month.json home.gatheringNote now drives the note. */
 
 /* ---- Community member cards: round photos crop from the top (28 Sep 2026) ----
    Kate, 28 Sep: Evan's photo was cut off on the Community page. His source
