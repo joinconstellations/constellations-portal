@@ -964,11 +964,13 @@
           '</div>';
       }).join('');
 
-      var note = CFG.month.gatheringNote || CFG.gatheringNote;
-      var noteHTML = note
+      var notes = [].concat(CFG.month.gatheringNote || CFG.gatheringNote || []).filter(function (n) { return n && (!n.ends || new Date() < new Date(n.ends)); });
+      var noteHTML = notes.map(function (note) {
+        return note
         ? '<div class="gnote"><h3>' + ICON.alert + esc(note.title) + '</h3>' +
           '<p>' + esc(note.body) + '</p>' + (note.cta && note.url ? '<p style="margin:14px 0 0"><a class="go" href="' + esc(note.url) + '">' + esc(note.cta) + '</a></p>' : '') + '</div>'
         : '';
+      }).join('<div style="height:16px"></div>');
 
       mount.appendChild(el(
         '<section><h2 class="sh">What’s <b>Coming Up</b></h2>' + (noteHTML ? '<div style="margin:0 0 28px">' + noteHTML + '</div>' : '') + rows +
