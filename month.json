@@ -18,7 +18,9 @@
       "label": "Our holiday party · Free for members",
       "title": "Holiday Social",
       "when": "Sunday, December 13 · 2:00–4:30 p.m. · Uncle Julio’s, Bethesda Row",
-      "body": "One of our biggest celebrations of the year! Mexican food, drinks, a raffle with special giveaways, and new and old friends. Every ticket is a raffle entry. Ages 21+. To get your free ticket: click the button, enter CMEMBER, then set the Member Ticket to 1.",
+      "body": "One of our biggest celebrations of the year! Mexican food, drinks, a raffle with special giveaways, and new and old friends. Every ticket is a raffle entry. Ages 21+.",
+      "code": "CMEMBER",
+      "codeHelp": "On Eventbrite, enter the code and click Apply. Then set the Member Ticket to 1 and the Non-Member Ticket to 0.",
       "cta": "Get your free ticket →",
       "url": "https://www.eventbrite.com/e/2005669375092"
     }, {
