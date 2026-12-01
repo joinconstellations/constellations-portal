@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.31.0';
+  var VERSION = '1.32.0';
 
   var CFG = {
     path: '/c/welcome',
@@ -594,10 +594,19 @@
     'letter-spacing:.18em;text-transform:uppercase;color:var(--gd)}',
     '#cst-home .gnote h3 svg{width:17px;height:17px;flex:none}',
     '#cst-home .gnote p{margin:0;font-size:18px;line-height:1.6;color:var(--ik)}',
+    '#cst-home .gnote.gfeat{background:#1A2238;border:0;border-left:6px solid #C9A961;padding:30px 32px 32px}',
+    '#cst-home .gfeat .gf-l{font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9A961}',
+    '#cst-home .gfeat .gf-t{margin:8px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;color:#FFFFFF}',
+    '#cst-home .gfeat .gf-w{margin:10px 0 0;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.02em;color:#E8C877}',
+    '#cst-home .gfeat .gf-b{margin:14px 0 0;font-size:18px;line-height:1.6;color:#FFFFFF}',
+    '#cst-home .gfeat .gf-btn{display:inline-block;background:#FFFFFF;color:#1A2238;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;padding:13px 22px}',
+    '#cst-home .gfeat .gf-btn:hover{background:#E8C877}',
     /* phone */
     '@media (max-width:767px){',
     '#cst-home section,#cst-home .cst-mast,#cst-home .foot{padding-left:22px;padding-right:22px}',
     '#cst-home .t1{font-size:42px}',
+    '#cst-home .gnote.gfeat{padding:24px 22px 26px}',
+    '#cst-home .gfeat .gf-t{font-size:36px}',
     '#cst-home .sh{font-size:26px}',
     '#cst-home .arts,#cst-home .ppl,#cst-home .help,#cst-home .tq,#cst-home .msg{grid-template-columns:1fr}',
     '#cst-home .hp+.hp{border-left:0;border-top:1px solid var(--ha)}',
@@ -966,6 +975,15 @@
 
       var notes = [].concat(CFG.month.gatheringNote || CFG.gatheringNote || []).filter(function (n) { return n && (!n.ends || new Date() < new Date(n.ends)); });
       var noteHTML = notes.map(function (note) {
+        if (note && note.style === 'feature') {
+          return '<div class="gnote gfeat">' +
+            (note.label ? '<p class="gf-l">' + esc(note.label) + '</p>' : '') +
+            '<p class="gf-t">' + esc(note.title) + '</p>' +
+            (note.when ? '<p class="gf-w">' + esc(note.when) + '</p>' : '') +
+            '<p class="gf-b">' + esc(note.body) + '</p>' +
+            (note.cta && note.url ? '<p style="margin:20px 0 0"><a class="gf-btn" href="' + esc(note.url) + '" target="_blank" rel="noopener">' + esc(note.cta) + '</a></p>' : '') +
+            '</div>';
+        }
         return note
         ? '<div class="gnote"><h3>' + ICON.alert + esc(note.title) + '</h3>' +
           '<p>' + esc(note.body) + '</p>' + (note.cta && note.url ? '<p style="margin:14px 0 0"><a class="go" href="' + esc(note.url) + '">' + esc(note.cta) + '</a></p>' : '') + '</div>'
