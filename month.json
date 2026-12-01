@@ -13,11 +13,14 @@
     "nextTitle": null,
     "eventsNote": null,
     "gatheringNote": [{
-      "ends": "2026-12-03T05:00:00Z",
-      "title": "Bethesda Game Night · Wednesday, December 2 · Only a few spots left",
-      "body": "A small gathering in Bethesda from 6:00 to 7:30 p.m., with low-pressure games, light refreshments and new friends. Come to play, or just to talk. For this one, please don’t RSVP in the portal. Email us to save your spot.",
-      "cta": "Email member@joinconstellations.com to RSVP →",
-      "url": "mailto:member@joinconstellations.com?subject=Bethesda%20Game%20Night%20RSVP"
+      "ends": "2026-12-13T21:30:00Z",
+      "style": "feature",
+      "label": "Our holiday party · Free for members",
+      "title": "Holiday Social",
+      "when": "Sunday, December 13 · 2:00–4:30 p.m. · Uncle Julio’s, Bethesda Row",
+      "body": "One of our biggest celebrations of the year! Mexican food, drinks, a raffle with special giveaways, and new and old friends. Every ticket is a raffle entry. Ages 21+. To get your free ticket: click the button, enter CMEMBER, then set the Member Ticket to 1.",
+      "cta": "Get your free ticket →",
+      "url": "https://www.eventbrite.com/e/2005669375092"
     }, {
       "ends": "2027-01-23T19:00:00Z",
       "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23 · Limited space, so hurry!",
