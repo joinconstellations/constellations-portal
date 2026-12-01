@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.32.0';
+  var VERSION = '1.33.0';
 
   var CFG = {
     path: '/c/welcome',
@@ -601,6 +601,10 @@
     '#cst-home .gfeat .gf-b{margin:14px 0 0;font-size:18px;line-height:1.6;color:#FFFFFF}',
     '#cst-home .gfeat .gf-btn{display:inline-block;background:#FFFFFF;color:#1A2238;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;padding:13px 22px}',
     '#cst-home .gfeat .gf-btn:hover{background:#E8C877}',
+    '#cst-home .gfeat .gf-c{display:inline-flex;align-items:center;gap:14px;margin:20px 0 0;border:1px solid #C9A961;padding:10px 16px}',
+    '#cst-home .gfeat .gf-cl{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9A961}',
+    '#cst-home .gfeat .gf-cv{font:700 22px Inter,system-ui,sans-serif;letter-spacing:.08em;color:#FFFFFF;user-select:all}',
+    '#cst-home .gfeat .gf-h{margin:10px 0 0;font-size:16px;line-height:1.5;color:#C9CEDB}',
     /* phone */
     '@media (max-width:767px){',
     '#cst-home section,#cst-home .cst-mast,#cst-home .foot{padding-left:22px;padding-right:22px}',
@@ -981,6 +985,7 @@
             '<p class="gf-t">' + esc(note.title) + '</p>' +
             (note.when ? '<p class="gf-w">' + esc(note.when) + '</p>' : '') +
             '<p class="gf-b">' + esc(note.body) + '</p>' +
+            (note.code ? '<div class="gf-c"><span class="gf-cl">' + esc(note.codeLabel || 'Member code') + '</span><span class="gf-cv">' + esc(note.code) + '</span></div>' + (note.codeHelp ? '<p class="gf-h">' + esc(note.codeHelp) + '</p>' : '') : '') +
             (note.cta && note.url ? '<p style="margin:20px 0 0"><a class="gf-btn" href="' + esc(note.url) + '" target="_blank" rel="noopener">' + esc(note.cta) + '</a></p>' : '') +
             '</div>';
         }
