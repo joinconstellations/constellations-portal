@@ -1,16 +1,16 @@
 {
   "_note": "The monthly theme for both home pages. home.js and northstar-home.js fetch this at load and merge it over their built-in defaults; if the fetch fails they keep those defaults, so a bad edit here can never take a home page down. Changing the month is an edit to this file alone.",
   "home": {
-    "stamp": "November",
+    "stamp": "December",
     "label": "This month’s theme",
-    "title": "Community",
-    "body": "The people who make a community good are rarely the loudest. They show up, remember names, and notice who’s standing alone. This month: how to help build a community, how to protect it, and what to do when someone in it is unkind — including the boundaries you’re allowed to keep with people you’ll keep seeing.",
+    "title": "Boundaries",
+    "body": "December asks a lot of us: more people, more plans, more noise and fewer quiet hours. A boundary is a clear line about your time, your energy and how you want to be treated. Saying it plainly is a kindness, to yourself and to everyone else. This month we’re looking at how to decide what you’ll take on, how to say no without over-explaining, and how to hold a boundary with people you love.",
     "articles": [],
     "questions": [],
     "replies": null,
-    "novaAsk": "How do I set a boundary with someone I’ll keep seeing at events?",
-    "nextLabel": "December’s theme?",
-    "nextTitle": null,
+    "novaAsk": "How do I tell my family I need to leave the party early?",
+    "nextLabel": "January’s theme?",
+    "nextTitle": "Consistency",
     "eventsNote": null,
     "gatheringNote": [{
       "ends": "2026-12-13T21:30:00Z",
@@ -37,21 +37,30 @@
       "cta": "Email us for details →",
       "url": "mailto:member@joinconstellations.com?subject=Referral"
     },
-    "notes": [],
+    "notes": [
+      {
+        "heading": "Workshop Notes",
+        "label": "Navigating Holiday Overwhelm · December 3",
+        "title": "Resource Sheet",
+        "text": "A recap of our workshop with Jennifer Firestone, LCSW-C: noticing overwhelm early, holding a boundary kindly, and a few phrases you can borrow.",
+        "cta": "Read the resource sheet →",
+        "url": "https://portal.joinconstellations.com/c/guides/navigating-holiday-overwhelm-resource-sheet"
+      }
+    ],
     "discussion": null,
     "layout": null
   },
   "northstar": {
-    "stamp": "November",
+    "stamp": "December",
     "label": "This month’s theme",
-    "title": "Community",
-    "body": "Community means a group of people who know each other and look out for each other. This month we talk about three things. How to help build community. How to keep it safe. What to do if someone is unkind to you. You are allowed to set a boundary. A boundary is a clear rule about how you want to be treated. If someone is unkind, you can tell our team.",
+    "title": "Boundaries",
+    "body": "December can be a lot. There are more people, more plans and more noise. A boundary is a clear rule about your time, your energy and how you want to be treated. You can say no. You can leave early. You do not have to explain a lot. Being clear is kind.",
     "articles": [],
     "questions": [],
     "replies": null,
-    "novaAsk": "What can I say if someone is unkind to me?",
-    "nextLabel": "December’s theme?",
-    "nextTitle": null,
+    "novaAsk": "How can I say no to a party in a kind way?",
+    "nextLabel": "January’s theme?",
+    "nextTitle": "Consistency",
     "notes": [],
     "discussion": null,
     "layout": null
