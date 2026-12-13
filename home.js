@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.33.0';
+  var VERSION = '1.34.0';
 
   var CFG = {
     path: '/c/welcome',
@@ -1307,8 +1307,8 @@
        answers first. #cst-ar and #cst-re sit inside the theme box. */
     root.innerHTML = welcomeHTML() +
                      spotHTML() +
+                     themeHTML() +   /* theme above What's Coming Up. Kate, 12 Dec 2026. */
                      '<div id="cst-ev"></div>' +
-                     themeHTML() +
                      /* novaHTML() and shelfHTML() taken off Home. Kate, 20 Nov 2026. */
                      snapHTML() +
                      supportHTML();
