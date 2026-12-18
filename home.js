@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.34.0';
+  var VERSION = '1.35.0';
 
   var CFG = {
     path: '/c/welcome',
@@ -828,10 +828,14 @@
      box and We're Here For You. Kate, 20 Nov 2026. Images live on Circle's
      CDN; swap or remove them by editing SNAPS. An empty list hides the section. */
   var SNAPS = [
-    { src: 'https://assets-v2.circle.so/e7y23b4dtpl3j41f258py9cwuab2',
-      alt: 'Members smiling around a table of cookies and wraps at a recent happy hour' },
-    { src: 'https://assets-v2.circle.so/vt21rnj2e4odcnlm1rpdiql0ovqo',
-      alt: 'Members around a table at game night, with cards, Jenga and snacks' }
+    { src: 'https://assets-v2.circle.so/6wxxb009mia9o05phgzwim2imt4l',
+      alt: 'Two members making a heart with their hands at the Holiday Party' },
+    { src: 'https://assets-v2.circle.so/5ybqzh8zqp8dj0y9oeyj2n8sbwnj',
+      alt: 'Two members smiling together at the Holiday Party' },
+    { src: 'https://assets-v2.circle.so/efimznfb9lmrerkv733g8fqg5zld',
+      alt: 'Two members holding artwork by resident artist Justin Valenti from the raffle' },
+    { src: 'https://assets-v2.circle.so/swkzbjgem679k74irmzp9ho8ortt',
+      alt: 'Members playing UNO around a table at the Holiday Party' }
   ];
   function snapHTML() {
     if (!SNAPS.length) return '';
@@ -841,7 +845,7 @@
         'border-radius:4px;background:#EFE9DD}' +
       '@media (max-width:767px){#cst-home .snapg{grid-template-columns:1fr;gap:12px}}' +
       '</style>' +
-      '<section class="snap"><h2 class="sh">November <b>Snapshots</b></h2>' +
+      '<section class="snap"><h2 class="sh">Holiday Party <b>Snapshots</b></h2>' +
       '<div class="snapg">' + SNAPS.map(function (s) {
         return '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy">';
       }).join('') + '</div></section>';
