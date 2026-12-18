@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.35.0';
+  var VERSION = '1.35.1';
 
   var CFG = {
     path: '/c/welcome',
@@ -840,7 +840,7 @@
   function snapHTML() {
     if (!SNAPS.length) return '';
     return '<style>' +
-      '#cst-home .snapg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}' +
+      '#cst-home .snapg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}' +
       '#cst-home .snapg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;' +
         'border-radius:4px;background:#EFE9DD}' +
       '@media (max-width:767px){#cst-home .snapg{grid-template-columns:1fr;gap:12px}}' +
