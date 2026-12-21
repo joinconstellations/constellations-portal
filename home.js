@@ -7,7 +7,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.35.1';
+  var VERSION = '1.36.0';
 
   var CFG = {
     path: '/c/welcome',
@@ -710,6 +710,13 @@
         '<p class="lead">New here? Start with the ' +
           '<a class="go" href="' + esc(u.startHere) + '">Start Here guide →</a>' +
         '</p>' +
+        /* Portal update notice. Kate, 21 Dec 2026. Hides itself after Dec 29. */
+        (new Date() < new Date('2026-12-30T05:00:00Z') ?
+          '<div class="gnote gfeat" style="margin-top:40px">' +
+            '<p class="gf-l">Next Portal Update</p>' +
+            '<p class="gf-t">December 29, 2026</p>' +
+            '<p class="gf-b">We’ll be onboarding 19 new members for January 1, 2027.</p>' +
+          '</div>' : '') +
       '</section>';
   }
 
