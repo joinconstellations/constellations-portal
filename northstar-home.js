@@ -11,7 +11,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '2.9.1';
+  var VERSION = '2.10.0';
 
   var CFG = {
     path: '/c/northstar',
@@ -643,6 +643,13 @@
           'things to do.<br>You can do one today and the next one another day.' +
           '<br><a class="go" href="' + esc(u.startHere) + '">Go to Start Here →</a>' +
         '</p>' +
+        /* Portal update notice, same as the main Home. Kate, 21 Dec 2026. Hides itself after Dec 29. */
+        (new Date() < new Date('2026-12-30T05:00:00Z') ?
+          '<div style="margin-top:40px;max-width:860px;background:#1A2238;border-left:6px solid #C9A961;padding:30px 32px 32px">' +
+            '<p style="margin:0;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9A961">Next Portal Update</p>' +
+            '<p style="margin:8px 0 0;font:600 44px/1.05 &quot;Cormorant Garamond&quot;,Georgia,serif;color:#FFFFFF">December 29, 2026</p>' +
+            '<p style="margin:14px 0 0;font-size:19px;line-height:1.6;color:#FFFFFF">We’ll be onboarding 19 new members for January 1, 2027.</p>' +
+          '</div>' : '') +
       '</section>';
   }
 
