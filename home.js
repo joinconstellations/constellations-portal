@@ -2,12 +2,60 @@
    Loaded from the Head code snippet as:
    <script defer src="https://joinconstellations.github.io/constellations-portal/home.js"></script>
    Runs only on Home. Every live-data block hides itself if its call fails. */
+/* Portal cover screen (Kate, 28 Dec 2026). Members who are signed in see
+   only this notice while the portal is updated. Admins and moderators see the
+   portal as usual; signed-out visitors still reach the sign-in page.
+   Turn off by setting GATE_ON to false. */
+(function () {
+  'use strict';
+  var GATE_ON = true;
+  if (!GATE_ON) return;
+  var hide = document.createElement('style');
+  hide.id = 'cst-gate-hide';
+  hide.textContent = 'body>*:not(#cst-gate){visibility:hidden!important}';
+  (document.head || document.documentElement).appendChild(hide);
+  var t0 = Date.now();
+  function reveal() { var s = document.getElementById('cst-gate-hide'); if (s) s.remove(); }
+  function cover() {
+    if (document.getElementById('cst-gate') || !document.body) return;
+    var d = document.createElement('div');
+    d.id = 'cst-gate';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', 'Member portal update');
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#FAF7F1;' +
+      'overflow:auto;display:flex;align-items:center;visibility:visible';
+    d.innerHTML =
+      '<div style="max-width:720px;margin:0 auto;padding:48px 32px;text-align:left">' +
+        '<div style="width:72px;height:2px;background:#C9A961;margin:0 0 22px"></div>' +
+        '<p style="margin:0 0 26px;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.18em;' +
+          'text-transform:uppercase;color:#7D6220">Constellations Member Portal</p>' +
+        '<p style="margin:0 0 18px;font:500 22px/1.6 \'EB Garamond\',Garamond,Georgia,serif;color:#1A2238">' +
+          'Thanks for checking in. We emailed you on December 28 to let you know the member portal ' +
+          'may be inaccessible as we update it and onboard new members for January.</p>' +
+        '<p style="margin:0;font:500 22px/1.6 \'EB Garamond\',Garamond,Georgia,serif;color:#1A2238">' +
+          'Questions? Email <a href="mailto:member@joinconstellations.com" ' +
+          'style="color:#7D6220;text-decoration:underline">member@joinconstellations.com</a>.</p>' +
+      '</div>';
+    document.body.appendChild(d);
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function check() {
+    var u = window.circleUser;
+    if (!u) { if (Date.now() - t0 < 4000) { setTimeout(check, 100); return; } reveal(); return; }
+    var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
+    if (staff || String(u.signedIn) !== 'true') { reveal(); return; }
+    cover();
+    setInterval(cover, 1000);
+  }
+  check();
+})();
+
 (function () {
   'use strict';
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.36.0';
+  var VERSION = '1.37.0';
 
   var CFG = {
     path: '/c/welcome',
