@@ -43,7 +43,8 @@
     var u = window.circleUser;
     if (!u) { if (Date.now() - t0 < 4000) { setTimeout(check, 100); return; } reveal(); return; }
     var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
-    if (staff || String(u.signedIn) !== 'true') { reveal(); return; }
+    var force = /[?&]cover-preview\b/.test(location.search);
+    if (!force && (staff || String(u.signedIn) !== 'true')) { reveal(); return; }
     cover();
     setInterval(cover, 1000);
   }
@@ -55,7 +56,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.37.0';
+  var VERSION = '1.37.1';
 
   var CFG = {
     path: '/c/welcome',
