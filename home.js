@@ -32,6 +32,8 @@
         '<p style="margin:0 0 18px;font:500 22px/1.6 \'EB Garamond\',Garamond,Georgia,serif;color:#1A2238">' +
           'Thanks for checking in. We emailed you on December 28 to let you know the member portal ' +
           'may be inaccessible as we update it and onboard new members for January.</p>' +
+        '<p style="margin:0 0 18px;font:500 22px/1.6 \'EB Garamond\',Garamond,Georgia,serif;color:#1A2238">' +
+          'We’ll be up and running by the evening of December 31. Happy New Year!</p>' +
         '<p style="margin:0;font:500 22px/1.6 \'EB Garamond\',Garamond,Georgia,serif;color:#1A2238">' +
           'Questions? Email <a href="mailto:member@joinconstellations.com" ' +
           'style="color:#7D6220;text-decoration:underline">member@joinconstellations.com</a>.</p>' +
@@ -56,7 +58,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.37.1';
+  var VERSION = '1.37.2';
 
   var CFG = {
     path: '/c/welcome',
