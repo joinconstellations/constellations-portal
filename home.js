@@ -23,9 +23,10 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Member portal update');
     d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#FAF7F1;' +
-      'overflow:auto;display:flex;align-items:center;visibility:visible';
+      'overflow:auto;display:flex;visibility:visible';
     d.innerHTML =
-      '<div style="max-width:720px;margin:0 auto;padding:48px 32px;text-align:left">' +
+      '<style>#cst-gate p.cg{font-size:clamp(19px,5.6vw,22px)!important}</style>' +
+      '<div style="width:100%;max-width:720px;box-sizing:border-box;margin:auto;padding:48px 28px;text-align:left;overflow-wrap:anywhere">' +
         '<div style="width:72px;height:2px;background:#C9A961;margin:0 0 22px"></div>' +
         '<p style="margin:0 0 26px;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.18em;' +
           'text-transform:uppercase;color:#7D6220">Constellations Member Portal</p>' +
@@ -58,7 +59,7 @@
 
   /* ---------------------------------------------------------------- config */
 
-  var VERSION = '1.37.2';
+  var VERSION = '1.37.3';
 
   var CFG = {
     path: '/c/welcome',
