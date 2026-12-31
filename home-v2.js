@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.1.4';
+  var VERSION = 'v2-0.2.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -96,25 +96,23 @@
   /* ---------------------------------------------------------- styles */
   var CSS = [
     '.v2{--nv:#1A2238;--pp:#FAF7F1;--pb:#E6EDF6;--bl:#3B5B8C;--lg:#C9A961;--gd:#7D6220;--ik:#22231E;',
-    '--mu:#6B6A63;--ln:#E3DED3;--gn:#2F6B4F;color:var(--ik);font:17px/1.55 "EB Garamond",Georgia,serif;',
+    '--mu:#6B6A63;--ln:#E3DED3;--gn:#2F6B4F;--sa:#F2EADF;--s2:#F5EDE1;color:var(--ik);font:17px/1.55 "EB Garamond",Georgia,serif;',
     'margin:0 0 24px;text-align:left}',
     'html body #v2-root#v2-root.v2{display:block!important}',
     'html body #v2-root > .hd, html body #v2-root > .body, html body #v2-root > .card, html body #v2-root .body > div{display:block!important}',
     '.v2 *{box-sizing:border-box}',
     '.v2 .lab{font:600 11px/1.2 "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.16em;',
     'text-transform:uppercase;color:var(--gd);margin:0}',
-    '.v2.ns .lab{color:var(--bl)}',
     '.v2 .rule{width:72px;height:2px;background:var(--lg);margin:0 0 14px}',
-    '.v2.ns .rule{background:var(--bl)}',
     '.v2 .hd{background:var(--nv);color:var(--pp);padding:44px 40px 40px;border-radius:6px 6px 0 0}',
     '.v2 .hd .lab{color:var(--lg)}',
-    '.v2.ns .hd{background:var(--pb);color:var(--nv)}',
-    '.v2.ns .hd .lab{color:var(--bl)}',
+    '.v2.ns .hd{background:var(--sa);color:var(--nv)}',
+    '.v2.ns .hd .lab{color:var(--gd)}',
+    '.v2 .star{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;fill:var(--nv)}',
     '.v2 .t1{display:block;font:600 52px/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 8px;color:inherit}',
     '.v2 .sub{font-size:19px;opacity:.9;margin:0}',
     '.v2 .body{background:var(--pp);padding:28px 40px 12px;border:1px solid var(--ln);border-top:0;border-radius:0 0 6px 6px}',
     '.v2 .card{background:#fff;border-left:3px solid var(--lg);border-radius:4px;padding:22px 24px;margin:0 0 22px}',
-    '.v2.ns .card{border-left-color:var(--bl)}',
     '.v2 .card.help{border-left-color:var(--nv)}',
     '.v2 .h2{display:block;font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--nv);margin:6px 0 8px}',
     '.v2 p{margin:0 0 8px}',
@@ -137,7 +135,7 @@
     '.v2 .wk{border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}',
     '.v2 .dy{display:flex;gap:16px;padding:14px 18px;border-top:1px solid #ECE7DC}',
     '.v2 .dy:first-child{border-top:0}',
-    '.v2 .dy.today{background:var(--pb);box-shadow:inset 4px 0 0 var(--nv)}',
+    '.v2 .dy.today{background:var(--s2);box-shadow:inset 4px 0 0 var(--nv)}',
     '.v2 .dn{font:600 13px "Instrument Sans",Inter,system-ui,sans-serif;width:48px;flex-shrink:0;padding-top:3px;letter-spacing:.06em}',
     '.v2 .it{display:flex;gap:10px;align-items:center;padding:2px 0}',
     '.v2 .it a{color:var(--ik)!important;text-decoration:none}',
@@ -239,7 +237,7 @@
         esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd"><div class="rule"></div><p class="lab">North Star</p>' +
+      '<div class="hd"><div class="rule"></div><p class="lab"><svg class="star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>North Star</p>' +
       '<span class="t1">Welcome back</span><p class="sub">Here is your week.</p>' + nowHTML + '</div>' +
       '<div class="body"><div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
       monthCard('northstar') + helpCard(true) + '</div>';
@@ -263,7 +261,7 @@
             esc(postUrl(ev.p)) + '">' + esc(time(ev.starts)) + ' ' + esc(ev.p.name) + '</a>' });
         });
         CHAT.forEach(function (c) {
-          if (c.day === wd) items.push({ at: c.from, html: '<span class="dot" style="background:var(--bl)"></span><a href="' +
+          if (c.day === wd) items.push({ at: c.from, html: '<span class="dot" style="background:var(--nv)"></span><a href="' +
             URLS.chat + '">' + esc(c.label) + ' Chat</a>' });
         });
         items.sort(function (a, b) { return a.at - b.at; });
@@ -276,7 +274,7 @@
       var range = fmt(monday.toISOString(), { month: 'long', day: 'numeric' }) + ' to ' +
         fmt(new Date(monday.getTime() + 6 * 864e5).toISOString(), { month: 'long', day: 'numeric' });
       root.querySelector('#v2-wk').innerHTML = '<div class="card"><p class="lab">Your week</p><span class="h2">' +
-        esc(range) + '</span><div class="key"><span><span class="dot" style="background:var(--bl)"></span>Chat</span>' +
+        esc(range) + '</span><div class="key"><span><span class="dot" style="background:var(--nv)"></span>Chat</span>' +
         '<span><span class="dot" style="background:var(--lg)"></span>Event</span></div><div class="wk">' +
         rows.join('') + '</div><p style="margin-top:12px"><a class="go" href="' + URLS.nscalendar +
         '">See all North Star events →</a></p></div>';
@@ -293,7 +291,7 @@
         esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd" style="border-radius:6px"><div class="rule"></div><p class="lab">North Star</p>' +
+      '<div class="hd" style="border-radius:6px"><div class="rule"></div><p class="lab"><svg class="star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>North Star</p>' +
       '<span class="t1" style="font-size:44px">Discussion</span>' + pill + '</div>' +
       '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
