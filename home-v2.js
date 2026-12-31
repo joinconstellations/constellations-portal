@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.2.0';
+  var VERSION = 'v2-0.2.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -269,7 +269,7 @@
         rows.push('<div class="dy' + (today ? ' today' : '') + '"><span class="dn">' +
           DAYS[wd].slice(0, 3).toUpperCase() + '</span><div>' + (today ? '<div class="tag">TODAY</div>' : '') +
           (items.length ? items.map(function (x) { return '<div class="it">' + x.html + '</div>'; }).join('')
-            : '<span class="none">Nothing planned</span>') + '</div></div>');
+            : '<span class="none">Free day</span>') + '</div></div>');
       }
       var range = fmt(monday.toISOString(), { month: 'long', day: 'numeric' }) + ' to ' +
         fmt(new Date(monday.getTime() + 6 * 864e5).toISOString(), { month: 'long', day: 'numeric' });
