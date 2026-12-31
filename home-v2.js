@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.1.0';
+  var VERSION = 'v2-0.1.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -98,6 +98,7 @@
     '.v2{--nv:#1A2238;--pp:#FAF7F1;--pb:#E6EDF6;--bl:#3B5B8C;--lg:#C9A961;--gd:#7D6220;--ik:#22231E;',
     '--mu:#6B6A63;--ln:#E3DED3;--gn:#2F6B4F;color:var(--ik);font:17px/1.55 "EB Garamond",Georgia,serif;',
     'margin:0 0 24px;text-align:left}',
+    'html body #v2-root#v2-root.v2{display:block!important}',
     '.v2 *{box-sizing:border-box}',
     '.v2 .lab{font:600 11px/1.2 "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.16em;',
     'text-transform:uppercase;color:var(--gd);margin:0}',
@@ -303,6 +304,9 @@
   var PAGES = { '/c/welcome': mainHome, '/c/northstar': nsHome, '/c/nsdiscussions': nsChat };
   function path() { return location.pathname.replace(/\/+$/, ''); }
   function anchor() {
+    /* Go in front of the old page roots: the portal CSS hides whatever follows them. */
+    var old = document.getElementById('cst-home') || document.getElementById('cst-nshome');
+    if (old && old.parentElement) return old;
     var n = document.getElementById('nvx-space');
     if (n && n.parentElement) return n;
     return document.querySelector('.react-page-space-show .flex.flex-col');
