@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.3.1';
+  var VERSION = 'v2-0.3.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -294,7 +294,7 @@
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
       '<div class="hd nshd" style="border-radius:6px"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
-      '<span class="t1" style="font-size:44px">Discussion</span>' + pill + '</div>' +
+      '<span class="t1" style="font-size:44px">Chat Room</span>' + pill + '</div>' +
       '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
       '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
