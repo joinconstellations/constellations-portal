@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.3.2';
+  var VERSION = 'v2-0.4.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -22,7 +22,7 @@
     { day: 0, from: 13 * 60, to: 14 * 60 + 30, label: '1:00 to 2:30 p.m.', start: '1:00 p.m.', end: '2:30 p.m.' }
   ];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MONTH = null;
+  var MONTH = null, ANN = null;
 
   /* ---------------------------------------------------------- helpers */
   function esc(s) {
@@ -116,6 +116,11 @@
     '.v2 .body{background:var(--pp);padding:28px 40px 12px;border:1px solid var(--ln);border-top:0;border-radius:0 0 6px 6px}',
     '.v2 .card{background:#fff;border-left:3px solid var(--lg);border-radius:4px;padding:22px 24px;margin:0 0 22px}',
     '.v2 .card.help{border-left-color:var(--nv)}',
+    '.v2 .card.ann{border-left-color:var(--nv)}',
+    '.v2 .an{padding:4px 0 2px}.v2 .an + .an{border-top:1px solid var(--ln);margin-top:10px;padding-top:12px}',
+    '.v2 .an b{display:block;font-weight:600;font-size:19px;color:var(--nv);margin:8px 0 4px}',
+    '.v2 .card.rem{background:var(--s2)}',
+    '.v2 .ri{margin:10px 0 0}.v2 .ri b{font-weight:600;color:var(--nv)}',
     '.v2 .h2{display:block;font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--nv);margin:6px 0 8px}',
     '.v2 p{margin:0 0 8px}',
     '.v2 a.go{font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--nv)!important;text-decoration:none}',
@@ -180,6 +185,28 @@
       '<a class="row" href="' + URLS.call + '" target="_blank" rel="noopener">Book a Call</a>' +
       '<a class="row" href="' + URLS.report + '">Report a Concern</a></div>';
   }
+  function hiddenEv(p) {
+    var h = (ANN && ANN.hide_events) || [];
+    return h.indexOf(p.id) > -1 || h.indexOf(p.event_id) > -1;
+  }
+  function annCard(track) {
+    var today = new Date().toISOString().slice(0, 10);
+    var list = ((ANN && ANN.announcements) || []).filter(function (a) {
+      return (!a.tracks || a.tracks.indexOf(track) > -1) && (!a.until || today <= a.until) && (!a.from || today >= a.from);
+    });
+    if (!list.length) return '';
+    return '<div class="card ann"><p class="lab">Announcements</p>' + list.map(function (a) {
+      return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function remCard() {
+    var r = ANN && ANN.reminder;
+    if (!r || !r.items || !r.items.length) return '';
+    return '<div class="card rem"><p class="lab">' + esc(r.label || 'Friendly reminder') + '</p>' +
+      (r.title ? '<span class="h2">' + esc(r.title) + '</span>' : '') + r.items.map(function (i) {
+        return '<p class="ri"><b>' + esc(i.bold || '') + '</b> ' + esc(i.text || '') + '</p>';
+      }).join('') + '</div>';
+  }
   function monthCard(key) {
     var m = MONTH && MONTH[key];
     if (!m || !m.title) return '';
@@ -195,13 +222,13 @@
     root.innerHTML =
       '<div class="hd"><div class="rule"></div><p class="lab">Constellations member portal</p>' +
       '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p></div>' +
-      '<div class="body"><div id="v2-week"></div><div id="v2-up"></div><div id="v2-month">' +
-      monthCard('home') + '</div><div id="v2-new"></div>' + helpCard(false) + '</div>';
+      '<div class="body">' + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' + remCard() +
+      '<div id="v2-month">' + monthCard('home') + '</div><div id="v2-new"></div>' + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
       root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
     }).catch(function () {});
     posts(SP.gath, 20).then(function (rs) {
-      var list = evs(rs).slice(0, 3);
+      var list = evs(rs).filter(function (e) { return !hiddenEv(e.p); }).slice(0, 3);
       if (!list.length) return;
       root.querySelector('#v2-up').innerHTML = '<div class="card"><p class="lab">Coming up</p>' +
         list.map(function (e) {
@@ -241,8 +268,8 @@
     root.innerHTML =
       '<div class="hd nshd"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + '</div>' +
-      '<div class="body"><div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
-      monthCard('northstar') + helpCard(true) + '</div>';
+      '<div class="body">' + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
+      remCard() + monthCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
@@ -250,7 +277,7 @@
     var offset = (e.wd + 6) % 7;
     var monday = new Date(Date.UTC(e.y, e.m - 1, e.d - offset, 12));
     posts(SP.nsgath, 30).catch(function () { return []; }).then(function (rs) {
-      var list = evs(rs);
+      var list = evs(rs).filter(function (e) { return !hiddenEv(e.p); });
       var rows = [];
       for (var i = 0; i < 7; i++) {
         var day = new Date(monday.getTime() + i * 864e5), wd = (i + 1) % 7;
@@ -383,6 +410,9 @@
     build();
     try { sidebar(); } catch (e) {}
   }
+  fetch('https://joinconstellations.github.io/constellations-portal/announcements.json?v=' + Date.now(), { cache: 'no-cache' })
+    .then(function (r) { return r.json(); }).then(function (j) { ANN = j; teardown(); tick(); })
+    .catch(function () {});
   fetch('https://joinconstellations.github.io/constellations-portal/month.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); }).then(function (j) { MONTH = j; teardown(); tick(); })
     .catch(function () {});
