@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.1.1';
+  var VERSION = 'v2-0.1.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -99,6 +99,7 @@
     '--mu:#6B6A63;--ln:#E3DED3;--gn:#2F6B4F;color:var(--ik);font:17px/1.55 "EB Garamond",Georgia,serif;',
     'margin:0 0 24px;text-align:left}',
     'html body #v2-root#v2-root.v2{display:block!important}',
+    'html body #v2-root > .hd, html body #v2-root > .body, html body #v2-root > .card, html body #v2-root .body > div{display:block!important}',
     '.v2 *{box-sizing:border-box}',
     '.v2 .lab{font:600 11px/1.2 "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.16em;',
     'text-transform:uppercase;color:var(--gd);margin:0}',
@@ -204,9 +205,10 @@
       if (!list.length) return;
       root.querySelector('#v2-up').innerHTML = '<div class="card"><p class="lab">Coming up</p>' +
         list.map(function (e) {
-          var img = e.p.cover_image_url || e.p.cardview_thumbnail_url || '';
-          return '<a class="ev" href="' + esc(postUrl(e.p)) + '"><span class="img"' +
-            (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '></span><span><b>' +
+          var v = e.p.cover_image_variants || {};
+          var img = e.p.cover_image_url || e.p.cardview_thumbnail_url || v.large || v.medium || v.original || '';
+          return '<a class="ev" href="' + esc(postUrl(e.p)) + '">' +
+            (img ? '<span class="img" style="background-image:url(\'' + esc(img) + '\')"></span>' : '') + '<span><b>' +
             esc(e.p.name) + '</b><span class="meta">' + esc(fmt(e.starts, { month: 'short', day: 'numeric' })) +
             ' · ' + (/person/i.test(e.kind) ? 'In person' : 'Virtual') + '</span></span></a>';
         }).join('') + '<a class="go" href="' + URLS.calendar + '">See the full calendar →</a></div>';
@@ -312,6 +314,12 @@
     return document.querySelector('.react-page-space-show .flex.flex-col');
   }
   function hideOld() {
+    /* Circle's React sometimes reconciles #nvx-space into our root; portal CSS
+       hides whatever follows #nvx-space, so put it back after our root. */
+    var root = document.getElementById('v2-root'), nv = document.getElementById('nvx-space');
+    if (root && nv && root.parentElement && (root.contains(nv) || nv.nextElementSibling === root)) {
+      root.parentElement.insertBefore(nv, root.nextSibling);
+    }
     ['cst-home', 'cst-nshome'].forEach(function (id) {
       var x = document.getElementById(id); if (x) x.style.display = 'none';
     });
