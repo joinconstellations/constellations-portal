@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.1.3';
+  var VERSION = 'v2-0.1.4';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -285,7 +285,8 @@
 
   /* ---------------------------------------------------------- North Star Discussion */
   function nsChat(root) {
-    root.className = 'v2 ns';
+    root.className = 'v2 ns chat';
+    root.style.padding = '12px 12px 0';
     var s = chatState(new Date());
     var pill = s.open
       ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>Open now, until ' +
@@ -307,7 +308,8 @@
   function path() { return location.pathname.replace(/\/+$/, ''); }
   function anchor() {
     /* Go in front of the old page roots: the portal CSS hides whatever follows them. */
-    var old = document.getElementById('cst-home') || document.getElementById('cst-nshome');
+    var old = document.getElementById('cst-home') || document.getElementById('cst-nshome') ||
+              document.querySelector('.nsd-hero');
     if (old && old.parentElement) return old;
     var n = document.getElementById('nvx-space');
     if (n && n.parentElement) return n;
@@ -324,6 +326,7 @@
       var x = document.getElementById(id); if (x) x.style.display = 'none';
     });
     var n = document.getElementById('nvx-space'); if (n && n.style.display !== 'none') n.style.display = 'none';
+    var h = document.querySelector('.nsd-hero'); if (h && h.style.display !== 'none') h.style.display = 'none';
   }
   function build() {
     var fn = PAGES[path()];
@@ -342,6 +345,7 @@
   function teardown() {
     var r = document.getElementById('v2-root'); if (r) r.remove();
     var n = document.getElementById('nvx-space'); if (n) n.style.display = '';
+    var h = document.querySelector('.nsd-hero'); if (h) h.style.display = '';
   }
   var last = null;
   function tick() {
