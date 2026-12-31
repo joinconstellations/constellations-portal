@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.2.1';
+  var VERSION = 'v2-0.3.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -106,8 +106,10 @@
     '.v2 .rule{width:72px;height:2px;background:var(--lg);margin:0 0 14px}',
     '.v2 .hd{background:var(--nv);color:var(--pp);padding:44px 40px 40px;border-radius:6px 6px 0 0}',
     '.v2 .hd .lab{color:var(--lg)}',
-    '.v2.ns .hd{background:var(--sa);color:var(--nv)}',
-    '.v2.ns .hd .lab{color:var(--gd)}',
+    '.v2.ns .hd{background:var(--nv);color:var(--pp);position:relative;padding-left:120px}',
+    '.v2 .bigstar{position:absolute;left:40px;top:44px;width:56px;height:56px;fill:var(--lg)}',
+    '.v2.ns .hd .t1{color:var(--pp)}',
+    '.v2.ns .hd .lab{color:var(--lg)}',
     '.v2 .star{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;fill:var(--nv)}',
     '.v2 .t1{display:block;font:600 52px/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 8px;color:inherit}',
     '.v2 .sub{font-size:19px;opacity:.9;margin:0}',
@@ -146,7 +148,7 @@
     '.v2 .st{display:flex;gap:12px;align-items:flex-start;padding:6px 0;font-size:18px}',
     '.v2 .num{width:26px;height:26px;border-radius:13px;background:var(--nv);color:var(--pp);flex-shrink:0;',
     'font:600 13px/26px "Instrument Sans",Inter,system-ui,sans-serif;text-align:center;margin-top:2px}',
-    '@media (max-width:640px){.v2 .hd{padding:32px 22px 28px}.v2 .t1{font-size:40px}',
+    '@media (max-width:640px){.v2.ns .hd{padding-left:22px;padding-top:84px}.v2 .bigstar{left:22px;top:24px;width:44px;height:44px}.v2 .hd{padding:32px 22px 28px}.v2 .t1{font-size:40px}',
     '.v2 .body{padding:20px 14px 6px}.v2 .card{padding:18px 18px}.v2 .h2{font-size:24px}}'
   ].join('');
   function style() {
@@ -237,8 +239,8 @@
         esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd"><div class="rule"></div><p class="lab"><svg class="star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>North Star</p>' +
-      '<span class="t1">Welcome back</span><p class="sub">Here is your week.</p>' + nowHTML + '</div>' +
+      '<div class="hd nshd"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
+      '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + '</div>' +
       '<div class="body"><div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
       monthCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
@@ -291,7 +293,7 @@
         esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd" style="border-radius:6px"><div class="rule"></div><p class="lab"><svg class="star" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>North Star</p>' +
+      '<div class="hd nshd" style="border-radius:6px"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
       '<span class="t1" style="font-size:44px">Discussion</span>' + pill + '</div>' +
       '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
@@ -299,6 +301,35 @@
       '<div class="st"><span class="num">3</span><span>No answer after two messages? Their turn now.</span></div>' +
       '<p style="font:14px Inter,system-ui,sans-serif;color:var(--mu);margin-top:8px">Open Tuesday and Thursday ' +
       '7:00 to 8:30 p.m. ET, Sunday 1:00 to 2:30 p.m. ET</p></div>';
+  }
+
+
+  /* Preview only: show the sidebar each track will have. Main-track pages show the
+     main rooms; North Star pages show the North Star rooms. Links are hidden. */
+  var KEEP_MAIN = ['/c/welcome', '/c/discussion', '/c/articles', '/c/events', '/c/guides', '/c/report', '/c/nova'];
+  var KEEP_NS = ['/c/northstar', '/c/nsdiscussions', '/c/nsarticles', '/c/nsgatherings', '/c/guides', '/c/report', '/c/nova'];
+  function sidebar() {
+    var ns = /^\/c\/(northstar|nsdiscussions|nsarticles|nsgatherings)(\/|$)/.test(location.pathname);
+    var keep = ns ? KEEP_NS : KEEP_MAIN;
+    var nav = document.querySelector('[aria-label="Community navigation"]') || document;
+    [].forEach.call(nav.querySelectorAll('a'), function (a) {
+      var r = a.getBoundingClientRect(); if (r.left > 400 || r.width === 0 && r.height === 0 && a.style.display !== 'none') { if (r.left > 400) return; }
+      var h = (a.getAttribute('href') || '');
+      var internal = h.indexOf('/c/') === 0 || h.indexOf(location.origin + '/c/') === 0;
+      var path = internal ? h.replace(location.origin, '').replace(/\/$/, '') : '';
+      var show = internal && keep.indexOf(path) >= 0;
+      var li = a.closest('li') || a;
+      if (li.getBoundingClientRect().left > 400) return;
+      li.style.display = show ? '' : 'none';
+    });
+    [].forEach.call(nav.querySelectorAll('div,span,h2,h3,button,p'), function (e) {
+      if (e.children.length > 2) return;
+      var r = e.getBoundingClientRect(); if (r.left > 400 || e.closest('#v2-root')) return;
+      var t = (e.textContent || '').trim();
+      if (t === 'Links' || t === 'Add link') { e.style.display = 'none'; return; }
+      if (t === 'Constellations' && (r.top > 120 || e.style.display === 'none')) e.style.display = ns ? 'none' : '';
+      if (t === 'North Star' && r.left < 140) e.style.display = ns ? '' : 'none';
+    });
   }
 
   /* ---------------------------------------------------------- mounting */
@@ -350,6 +381,7 @@
     var p = path();
     if (p !== last) { last = p; teardown(); }
     build();
+    try { sidebar(); } catch (e) {}
   }
   fetch('https://joinconstellations.github.io/constellations-portal/month.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); }).then(function (j) { MONTH = j; teardown(); tick(); })
