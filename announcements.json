@@ -1,0 +1,19 @@
+{
+  "announcements": [
+    {
+      "tracks": ["main", "northstar"],
+      "until": "2027-01-04",
+      "title": "New Year Kickoff · Sunday, January 3 · Canceled",
+      "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar."
+    }
+  ],
+  "hide_events": [36881913, 36882059],
+  "reminder": {
+    "label": "Friendly reminder",
+    "title": "Community Guidelines",
+    "items": [
+      { "bold": "Two messages, then their turn.", "text": "Send one message and one follow-up at most. If there is still no answer, stop. If someone asks you to stop, stop right away." },
+      { "bold": "No sexual content.", "text": "Sexual messages, images and requests are not allowed anywhere in the portal." }
+    ]
+  }
+}
