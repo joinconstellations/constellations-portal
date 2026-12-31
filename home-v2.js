@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.4.2';
+  var VERSION = 'v2-0.5.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -117,6 +117,13 @@
     '.v2 .card{background:#fff;border-left:3px solid var(--lg);border-radius:4px;padding:22px 24px;margin:0 0 22px}',
     '.v2 .card.help{border-left-color:var(--nv)}',
     '.v2 .card.ann{border-left-color:var(--nv)}',
+    '.v2 .card.theme{border-left:0;border-top:4px solid var(--lg);padding:34px 36px 30px;margin-bottom:26px}',
+    '.v2 .theme .tt{display:block;font:600 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--nv);margin:12px 0 16px}',
+    '.v2 .theme .tb{font-size:20px;line-height:1.6;max-width:720px;margin:0 0 20px}',
+    '.v2 .theme .ask{display:block;background:var(--pb);border-radius:4px;padding:14px 18px;color:var(--nv)!important;',
+    'text-decoration:none;font-size:18px;font-style:italic;max-width:720px}',
+    '.v2 .theme .ask .lab{display:block;font-style:normal;margin-bottom:4px;color:var(--gd)}',
+    '@media (max-width:640px){.v2 .card.theme{padding:24px 20px}.v2 .theme .tt{font-size:46px}.v2 .theme .tb{font-size:18px}}',
     '.v2 .an{padding:4px 0 2px}.v2 .an + .an{border-top:1px solid var(--ln);margin-top:10px;padding-top:12px}',
     '.v2 .an b{display:block;font-weight:600;font-size:19px;color:var(--nv);margin:8px 0 4px}',
     '.v2 .card.rem{background:var(--s2)}',
@@ -169,10 +176,7 @@
     });
   }
   function weekCard(p, previewText) {
-    if (!p) {
-      return '<div class="pre">Preview note: the This week card appears here once a post titled ' +
-        '“This week…” is pinned in this space. ' + esc(previewText) + '</div>';
-    }
+    if (!p) return '';
     var paras = blocks(p).filter(function (b) { return b.type === 'paragraph' && b.text; })
       .slice(0, 3).map(function (b) { return '<p>' + esc(b.text) + '</p>'; }).join('');
     var title = (p.name || '').replace(/^this week[:·\s-]*/i, '') || 'This week';
@@ -209,6 +213,14 @@
           (l ? '<p class="ri"><a class="go" href="' + esc(l) + '">' + esc(i.link_text || 'Read the article') + ' →</a></p>' : '');
       }).join('') + '</div>';
   }
+  function themeCard(key) {
+    var m = MONTH && MONTH[key];
+    if (!m || !m.title) return '';
+    return '<div class="card theme"><p class="lab">' + esc(m.stamp || '') + ' · This month’s theme</p>' +
+      '<span class="tt">' + esc(m.title) + '</span><p class="tb">' + esc(m.body || '') + '</p>' +
+      (m.novaAsk ? '<a class="ask" href="' + URLS.nova + '"><span class="lab">Ask Nova</span>“' + esc(m.novaAsk) + '” →</a>' : '') +
+      '</div>';
+  }
   function monthCard(key) {
     var m = MONTH && MONTH[key];
     if (!m || !m.title) return '';
@@ -224,8 +236,8 @@
     root.innerHTML =
       '<div class="hd"><div class="rule"></div><p class="lab">Constellations member portal</p>' +
       '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p></div>' +
-      '<div class="body">' + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' + remCard('main') +
-      '<div id="v2-month">' + monthCard('home') + '</div><div id="v2-new"></div>' + helpCard(false) + '</div>';
+      '<div class="body">' + themeCard('home') + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
+      remCard('main') + '<div id="v2-new"></div>' + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
       root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
     }).catch(function () {});
@@ -270,8 +282,8 @@
     root.innerHTML =
       '<div class="hd nshd"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + '</div>' +
-      '<div class="body">' + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
-      remCard('northstar') + monthCard('northstar') + helpCard(true) + '</div>';
+      '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
+      remCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
