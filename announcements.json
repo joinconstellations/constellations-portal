@@ -5,10 +5,19 @@
       "until": "2027-01-04",
       "title": "New Year Kickoff · Sunday, January 3 · Canceled",
       "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar."
+    },
+    {
+      "tracks": ["main"],
+      "until": "2027-02-09",
+      "title": "Awkwardly Yours · Tuesday, February 9 · 25% off for members",
+      "text": "A Harrington Matchmaking Valentine's evening for professional singles in Arlington, VA, 6:30 to 8:30 p.m. Use code CONSTELLATIONS25 on Eventbrite for 25% off your ticket.",
+      "cta": "Get your ticket on Eventbrite",
+      "url": "https://www.eventbrite.com/e/2006930485106"
     }
   ],
   "hide_events": [36881913, 36882059],
   "reminder": {
+    "tracks": ["northstar"],
     "label": "Friendly reminder",
     "title": "Community Guidelines",
     "items": [
