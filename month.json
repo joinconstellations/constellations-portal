@@ -1,35 +1,26 @@
 {
   "_note": "The monthly theme for both home pages. home.js and northstar-home.js fetch this at load and merge it over their built-in defaults; if the fetch fails they keep those defaults, so a bad edit here can never take a home page down. Changing the month is an edit to this file alone.",
   "home": {
-    "stamp": "December",
+    "stamp": "January",
     "label": "This month’s theme",
-    "title": "Boundaries",
-    "body": "December asks a lot of us: more people, more plans, more noise and fewer quiet hours. A boundary is a clear line about your time, your energy and how you want to be treated. Saying it plainly is a kindness, to yourself and to everyone else. This month we’re looking at how to decide what you’ll take on, how to say no without over-explaining, and how to hold a boundary with people you love.",
+    "title": "Consistency",
+    "body": "Most of what we want from other people builds slowly: a friendship, a relationship, a place where people know your name. January is about consistency, which means continuing to show up, reach out and try again when the results aren’t quick or visible yet. This month we’re looking at how to become a regular somewhere, how to keep a new connection going, and how to stay steady when progress is hard to see.",
     "articles": [],
     "questions": [],
     "replies": null,
-    "novaAsk": "How do I tell my family I need to leave the party early?",
-    "nextLabel": "January’s theme?",
-    "nextTitle": "Consistency",
+    "novaAsk": "How do I keep a new friendship going after we first meet?",
+    "nextLabel": null,
+    "nextTitle": null,
     "eventsNote": null,
-    "gatheringNote": [{
-      "ends": "2026-12-13T21:30:00Z",
-      "style": "feature",
-      "label": "Our holiday party · Free for members",
-      "title": "Holiday Social",
-      "when": "Sunday, December 13 · 2:00–4:30 p.m. · Uncle Julio’s, Bethesda Row",
-      "body": "One of our biggest celebrations of the year! We’ve loved having Justin Valenti of Artistic Expressions by Justin K Valenti as the resident artist for our community this year. Justin isn’t just a talented artist; he’s also an advocate for neurodivergent adults. Our team purchased five of his pieces, and we’re looking forward to raffling them off to members and friends at the Holiday Social.",
-      "code": "CMEMBER",
-      "codeHelp": "On Eventbrite, enter the code and click Apply. Then set the Member Ticket to 1 and the Non-Member Ticket to 0.",
-      "cta": "Get your free ticket →",
-      "url": "https://www.eventbrite.com/e/2005669375092"
-    }, {
-      "ends": "2027-01-23T19:00:00Z",
-      "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23 · Limited space, so hurry!",
-      "body": "A Harrington Matchmaking talent show in Kensington, 2:00 to 5:00 p.m. Take the stage for a two-minute spotlight, or come to watch, cheer and meet new people. Member codes on Eventbrite: CONSTELLATIONSFREE for a free Audience Ticket, and CONSTELLATIONS50 for half off a Spotlight Performance ticket. Please note: the venue is not wheelchair or Metro accessible.",
-      "cta": "Get your ticket on Eventbrite →",
-      "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501"
-    }],
+    "gatheringNote": [
+      {
+        "ends": "2027-01-23T19:00:00Z",
+        "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23 · Limited space, so hurry!",
+        "body": "A Harrington Matchmaking talent show in Kensington, 2:00 to 5:00 p.m. Take the stage for a two-minute spotlight, or come to watch, cheer and meet new people. Member codes on Eventbrite: CONSTELLATIONSFREE for a free Audience Ticket, and CONSTELLATIONS50 for half off a Spotlight Performance ticket. Please note: the venue is not wheelchair or Metro accessible.",
+        "cta": "Get your ticket on Eventbrite →",
+        "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501"
+      }
+    ],
     "referral": null,
     "referralSaved": {
       "label": "Referral fees",
@@ -37,30 +28,21 @@
       "cta": "Email us for details →",
       "url": "mailto:member@joinconstellations.com?subject=Referral"
     },
-    "notes": [
-      {
-        "heading": "Workshop Notes",
-        "label": "Navigating Holiday Overwhelm · December 3",
-        "title": "Resource Sheet",
-        "text": "A recap of our workshop with Jennifer Firestone, LCSW-C: noticing overwhelm early, holding a boundary kindly, and a few phrases you can borrow.",
-        "cta": "Read the resource sheet →",
-        "url": "https://portal.joinconstellations.com/c/guides/navigating-holiday-overwhelm-resource-sheet"
-      }
-    ],
+    "notes": [],
     "discussion": null,
     "layout": null
   },
   "northstar": {
-    "stamp": "December",
+    "stamp": "January",
     "label": "This month’s theme",
-    "title": "Boundaries",
-    "body": "December can be a lot. There are more people, more plans and more noise. A boundary is a clear rule about your time, your energy and how you want to be treated. You can say no. You can leave early. You do not have to explain a lot. Being clear is kind.",
+    "title": "Consistency",
+    "body": "Friendships and relationships usually grow slowly, over many small moments. Consistency means you keep showing up, even when you cannot see results yet. This month, try going back to the same place more than once and saying hello to someone you have met before.",
     "articles": [],
     "questions": [],
     "replies": null,
-    "novaAsk": "How can I say no to a party in a kind way?",
-    "nextLabel": "January’s theme?",
-    "nextTitle": "Consistency",
+    "novaAsk": "How can I stay in touch with someone I met at a gathering?",
+    "nextLabel": null,
+    "nextTitle": null,
     "notes": [],
     "discussion": null,
     "layout": null
