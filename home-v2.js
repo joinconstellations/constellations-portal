@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.1.2';
+  var VERSION = 'v2-0.1.3';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -17,9 +17,9 @@
   };
   /* Proposed North Star chat hours, Eastern time. day: 0 = Sunday. */
   var CHAT = [
-    { day: 2, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.' },
-    { day: 4, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.' },
-    { day: 0, from: 13 * 60, to: 14 * 60 + 30, label: '1:00 to 2:30 p.m.' }
+    { day: 2, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.', start: '7:00 p.m.', end: '8:30 p.m.' },
+    { day: 4, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.', start: '7:00 p.m.', end: '8:30 p.m.' },
+    { day: 0, from: 13 * 60, to: 14 * 60 + 30, label: '1:00 to 2:30 p.m.', start: '1:00 p.m.', end: '2:30 p.m.' }
   ];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTH = null;
@@ -88,7 +88,7 @@
   }
   function nextLine(s) {
     if (!s.c) return '';
-    var start = s.c.label.split(' to ')[0];
+    var start = s.c.start;
     var when = s.inDays === 0 ? 'Today' : s.inDays === 1 ? 'Tomorrow' : DAYS[s.c.day];
     return 'Next open: ' + when + ', ' + start + ' ET';
   }
@@ -236,7 +236,7 @@
     var now = new Date(), e = et(now), s = chatState(now);
     var nowHTML = s.open
       ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>The chat is open now, until ' +
-        esc(s.c.label.split(' to ')[1]) + ' ET</span>'
+        esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
       '<div class="hd"><div class="rule"></div><p class="lab">North Star</p>' +
@@ -289,7 +289,7 @@
     var s = chatState(new Date());
     var pill = s.open
       ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>Open now, until ' +
-        esc(s.c.label.split(' to ')[1]) + ' ET</span>'
+        esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
       '<div class="hd" style="border-radius:6px"><div class="rule"></div><p class="lab">North Star</p>' +
