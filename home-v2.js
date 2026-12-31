@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.4.0';
+  var VERSION = 'v2-0.4.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -325,7 +325,7 @@
       '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
       '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
-      '<div class="st"><span class="num">3</span><span>No answer after two messages? Their turn now.</span></div>' +
+      '<div class="st"><span class="num">3</span><span><b>Two Message Rule.</b> No answer after two messages? Their turn now.</span></div>' +
       '<p style="font:14px Inter,system-ui,sans-serif;color:var(--mu);margin-top:8px">Open Tuesday and Thursday ' +
       '7:00 to 8:30 p.m. ET, Sunday 1:00 to 2:30 p.m. ET</p></div>';
   }
