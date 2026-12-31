@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.5.0';
+  var VERSION = 'v2-0.5.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -200,12 +200,14 @@
     });
     if (!list.length) return '';
     return '<div class="card ann"><p class="lab">Announcements</p>' + list.map(function (a) {
-      return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') + '</div>';
+      return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') +
+        (a.url ? '<a class="go" href="' + esc(a.url) + '"' + (/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : '') + '>' +
+          esc(a.cta || 'Learn More') + ' →</a>' : '') + '</div>';
     }).join('') + '</div>';
   }
   function remCard(track) {
     var r = ANN && ANN.reminder;
-    if (!r || !r.items || !r.items.length) return '';
+    if (!r || !r.items || !r.items.length || (r.tracks && r.tracks.indexOf(track) < 0)) return '';
     return '<div class="card rem"><p class="lab">' + esc(r.label || 'Friendly reminder') + '</p>' +
       (r.title ? '<span class="h2">' + esc(r.title) + '</span>' : '') + r.items.map(function (i) {
         var l = i.link && i.link[track];
