@@ -1916,3 +1916,27 @@
   setInterval(tick, 500);
   window.addEventListener('popstate', tick);
 })();
+
+/* Redesign preview loader (31 Dec 2026). Admins and moderators only.
+   Turn on in your own browser with ?cst-v2=on on any portal page; off with ?cst-v2=off.
+   Loads home-v2.js; members are never affected. */
+(function () {
+  'use strict';
+  try {
+    var q = location.search;
+    if (/[?&]cst-v2=on\b/.test(q)) localStorage.setItem('cst-v2', '1');
+    if (/[?&]cst-v2=off\b/.test(q)) localStorage.removeItem('cst-v2');
+    if (localStorage.getItem('cst-v2') !== '1') return;
+  } catch (e) { return; }
+  var t0 = Date.now();
+  (function go() {
+    var u = window.circleUser;
+    if (!u) { if (Date.now() - t0 < 6000) setTimeout(go, 150); return; }
+    var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
+    if (!staff || document.getElementById('cst-v2-js')) return;
+    var s = document.createElement('script');
+    s.id = 'cst-v2-js';
+    s.src = 'https://joinconstellations.github.io/constellations-portal/home-v2.js?v=' + Date.now();
+    document.head.appendChild(s);
+  })();
+})();
