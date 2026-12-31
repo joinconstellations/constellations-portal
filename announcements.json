@@ -12,7 +12,7 @@
     "label": "Friendly reminder",
     "title": "Community Guidelines",
     "items": [
-      { "bold": "Two messages, then their turn.", "text": "Send one message and one follow-up at most. If there is still no answer, stop. If someone asks you to stop, stop right away." },
+      { "bold": "Two Message Rule.", "text": "Send one message and one friendly follow-up. If there is still no answer, stop. The next turn belongs to them. If someone asks you to stop, stop right away." },
       { "bold": "No sexual content.", "text": "Sexual messages, images and requests are not allowed anywhere in the portal." }
     ]
   }
