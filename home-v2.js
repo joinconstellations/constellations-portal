@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.4.1';
+  var VERSION = 'v2-0.4.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -199,12 +199,14 @@
       return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') + '</div>';
     }).join('') + '</div>';
   }
-  function remCard() {
+  function remCard(track) {
     var r = ANN && ANN.reminder;
     if (!r || !r.items || !r.items.length) return '';
     return '<div class="card rem"><p class="lab">' + esc(r.label || 'Friendly reminder') + '</p>' +
       (r.title ? '<span class="h2">' + esc(r.title) + '</span>' : '') + r.items.map(function (i) {
-        return '<p class="ri"><b>' + esc(i.bold || '') + '</b> ' + esc(i.text || '') + '</p>';
+        var l = i.link && i.link[track];
+        return '<p class="ri"><b>' + esc(i.bold || '') + '</b> ' + esc(i.text || '') + '</p>' +
+          (l ? '<p class="ri"><a class="go" href="' + esc(l) + '">' + esc(i.link_text || 'Read the article') + ' →</a></p>' : '');
       }).join('') + '</div>';
   }
   function monthCard(key) {
@@ -222,7 +224,7 @@
     root.innerHTML =
       '<div class="hd"><div class="rule"></div><p class="lab">Constellations member portal</p>' +
       '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p></div>' +
-      '<div class="body">' + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' + remCard() +
+      '<div class="body">' + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' + remCard('main') +
       '<div id="v2-month">' + monthCard('home') + '</div><div id="v2-new"></div>' + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
       root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
@@ -269,7 +271,7 @@
       '<div class="hd nshd"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + '</div>' +
       '<div class="body">' + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
-      remCard() + monthCard('northstar') + helpCard(true) + '</div>';
+      remCard('northstar') + monthCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
