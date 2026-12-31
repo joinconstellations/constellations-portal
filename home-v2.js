@@ -1,0 +1,347 @@
+/* Constellations — redesign preview (v2)
+   Loaded by home.js only when the preview flag is on (localStorage 'cst-v2' = '1').
+   Turn on:  any portal page with ?cst-v2=on    Turn off: ?cst-v2=off
+   Members never see this unless the flag is set in their own browser.
+   Pages: main Home (/c/welcome), North Star Home (/c/northstar),
+          North Star Discussion (/c/nsdiscussions).
+   Every live-data block hides itself if its call fails. */
+(function () {
+  'use strict';
+  var VERSION = 'v2-0.1.0';
+
+  var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
+  var URLS = {
+    calendar: '/c/events', nscalendar: '/c/nsgatherings',
+    nova: '/c/nova', report: '/c/report', chat: '/c/nsdiscussions',
+    call: 'https://joinconstellations.as.me/'
+  };
+  /* Proposed North Star chat hours, Eastern time. day: 0 = Sunday. */
+  var CHAT = [
+    { day: 2, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.' },
+    { day: 4, from: 19 * 60, to: 20 * 60 + 30, label: '7:00 to 8:30 p.m.' },
+    { day: 0, from: 13 * 60, to: 14 * 60 + 30, label: '1:00 to 2:30 p.m.' }
+  ];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTH = null;
+
+  /* ---------------------------------------------------------- helpers */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function get(url) {
+    return fetch(url, { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function recs(j) { return !j ? [] : Array.isArray(j) ? j : (j.records || j.posts || []); }
+  function posts(id, n) {
+    return get('/internal_api/spaces/' + id + '/posts?per_page=' + (n || 30) + '&sort=latest').then(recs);
+  }
+  function postUrl(p) {
+    if (p.url) { try { return new URL(p.url, location.origin).pathname; } catch (e) {} }
+    return '/c/' + p.space_slug + '/' + p.slug;
+  }
+  /* Eastern-time parts of a date. */
+  function et(d) {
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false });
+    var o = {}; f.formatToParts(d).forEach(function (x) { o[x.type] = x.value; });
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday);
+    return { wd: wd, y: +o.year, m: +o.month, d: +o.day, min: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function fmt(iso, opts) {
+    var x = { timeZone: 'America/New_York' }; for (var k in opts) x[k] = opts[k];
+    try { return new Intl.DateTimeFormat('en-US', x).format(new Date(iso)); } catch (e) { return ''; }
+  }
+  function time(iso) {
+    return fmt(iso, { hour: 'numeric', minute: '2-digit' }).replace(/\s?AM/, ' a.m.').replace(/\s?PM/, ' p.m.');
+  }
+  function evs(list) {
+    var now = Date.now();
+    return list.map(function (p) {
+      var s = p.event_setting_attributes || p.event_setting || {};
+      return { p: p, starts: s.starts_at, kind: s.location_type || '' };
+    }).filter(function (e) { return e.starts && new Date(e.starts).getTime() > now; })
+      .sort(function (a, b) { return new Date(a.starts) - new Date(b.starts); });
+  }
+  function blocks(p) {
+    var out = [], b = p.tiptap_body && p.tiptap_body.body;
+    function txt(n) { return n.text || (n.content || []).map(txt).join(''); }
+    (b && b.content || []).forEach(function (n) {
+      out.push({ type: n.type, text: txt(n), bold: (n.content || []).some(function (c) {
+        return (c.marks || []).some(function (m) { return m.type === 'bold'; }); }) });
+    });
+    return out;
+  }
+  function chatState(now) {
+    var e = et(now);
+    for (var i = 0; i < CHAT.length; i++) {
+      var c = CHAT[i];
+      if (c.day === e.wd && e.min >= c.from && e.min < c.to) return { open: true, c: c };
+    }
+    for (var k = 0; k < 8; k++) {
+      var wd = (e.wd + k) % 7;
+      var hit = CHAT.filter(function (c) { return c.day === wd && (k > 0 || c.from > e.min); })[0];
+      if (hit) return { open: false, c: hit, inDays: k };
+    }
+    return { open: false };
+  }
+  function nextLine(s) {
+    if (!s.c) return '';
+    var start = s.c.label.split(' to ')[0];
+    var when = s.inDays === 0 ? 'Today' : s.inDays === 1 ? 'Tomorrow' : DAYS[s.c.day];
+    return 'Next open: ' + when + ', ' + start + ' ET';
+  }
+
+  /* ---------------------------------------------------------- styles */
+  var CSS = [
+    '.v2{--nv:#1A2238;--pp:#FAF7F1;--pb:#E6EDF6;--bl:#3B5B8C;--lg:#C9A961;--gd:#7D6220;--ik:#22231E;',
+    '--mu:#6B6A63;--ln:#E3DED3;--gn:#2F6B4F;color:var(--ik);font:17px/1.55 "EB Garamond",Georgia,serif;',
+    'margin:0 0 24px;text-align:left}',
+    '.v2 *{box-sizing:border-box}',
+    '.v2 .lab{font:600 11px/1.2 "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.16em;',
+    'text-transform:uppercase;color:var(--gd);margin:0}',
+    '.v2.ns .lab{color:var(--bl)}',
+    '.v2 .rule{width:72px;height:2px;background:var(--lg);margin:0 0 14px}',
+    '.v2.ns .rule{background:var(--bl)}',
+    '.v2 .hd{background:var(--nv);color:var(--pp);padding:44px 40px 40px;border-radius:6px 6px 0 0}',
+    '.v2 .hd .lab{color:var(--lg)}',
+    '.v2.ns .hd{background:var(--pb);color:var(--nv)}',
+    '.v2.ns .hd .lab{color:var(--bl)}',
+    '.v2 .t1{display:block;font:600 52px/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 8px;color:inherit}',
+    '.v2 .sub{font-size:19px;opacity:.9;margin:0}',
+    '.v2 .body{background:var(--pp);padding:28px 40px 12px;border:1px solid var(--ln);border-top:0;border-radius:0 0 6px 6px}',
+    '.v2 .card{background:#fff;border-left:3px solid var(--lg);border-radius:4px;padding:22px 24px;margin:0 0 22px}',
+    '.v2.ns .card{border-left-color:var(--bl)}',
+    '.v2 .card.help{border-left-color:var(--nv)}',
+    '.v2 .h2{display:block;font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--nv);margin:6px 0 8px}',
+    '.v2 p{margin:0 0 8px}',
+    '.v2 a.go{font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--nv)!important;text-decoration:none}',
+    '.v2 a.btn{display:inline-block;background:var(--nv);color:var(--pp)!important;text-decoration:none;',
+    'font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;padding:11px 18px;border-radius:6px;margin-top:8px}',
+    '.v2 .ev{display:flex;gap:16px;align-items:center;margin:14px 0;text-decoration:none;color:inherit}',
+    '.v2 .ev .img{width:96px;height:60px;border-radius:4px;background:var(--pb) center/cover no-repeat;flex-shrink:0}',
+    '.v2 .ev b{display:block;font-weight:600;color:var(--ik)}',
+    '.v2 .meta{font:600 12px "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--gd);text-transform:uppercase}',
+    '.v2 .row{display:block;padding:6px 0;font-size:18px;color:var(--ik)!important;text-decoration:none}',
+    '.v2 .row:hover{text-decoration:underline}',
+    '.v2 .mem{margin:10px 0}',
+    '.v2 .mem b{font-weight:600}',
+    '.v2 .pre{border:1px dashed var(--bl);color:var(--bl);background:#fff;padding:14px 18px;border-radius:4px;',
+    'font:14px/1.5 "Instrument Sans",Inter,system-ui,sans-serif;margin:0 0 22px}',
+    '.v2 .now{background:#fff;border-radius:999px;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;',
+    'font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--ik);margin-top:6px}',
+    '.v2 .dot{width:10px;height:10px;border-radius:5px;display:inline-block;flex-shrink:0}',
+    '.v2 .wk{border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}',
+    '.v2 .dy{display:flex;gap:16px;padding:14px 18px;border-top:1px solid #ECE7DC}',
+    '.v2 .dy:first-child{border-top:0}',
+    '.v2 .dy.today{background:var(--pb);box-shadow:inset 4px 0 0 var(--nv)}',
+    '.v2 .dn{font:600 13px "Instrument Sans",Inter,system-ui,sans-serif;width:48px;flex-shrink:0;padding-top:3px;letter-spacing:.06em}',
+    '.v2 .it{display:flex;gap:10px;align-items:center;padding:2px 0}',
+    '.v2 .it a{color:var(--ik)!important;text-decoration:none}',
+    '.v2 .none{color:var(--mu)}',
+    '.v2 .tag{font:600 11px "Instrument Sans",Inter,system-ui,sans-serif;letter-spacing:.14em;color:var(--nv);margin-bottom:2px}',
+    '.v2 .key{display:flex;gap:18px;font:13px "Instrument Sans",Inter,system-ui,sans-serif;margin:4px 0 14px}',
+    '.v2 .key span{display:inline-flex;align-items:center;gap:6px}',
+    '.v2 .st{display:flex;gap:12px;align-items:flex-start;padding:6px 0;font-size:18px}',
+    '.v2 .num{width:26px;height:26px;border-radius:13px;background:var(--nv);color:var(--pp);flex-shrink:0;',
+    'font:600 13px/26px "Instrument Sans",Inter,system-ui,sans-serif;text-align:center;margin-top:2px}',
+    '@media (max-width:640px){.v2 .hd{padding:32px 22px 28px}.v2 .t1{font-size:40px}',
+    '.v2 .body{padding:20px 14px 6px}.v2 .card{padding:18px 18px}.v2 .h2{font-size:24px}}'
+  ].join('');
+  function style() {
+    if (document.getElementById('v2-css')) return;
+    var s = document.createElement('style'); s.id = 'v2-css'; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  /* ---------------------------------------------------------- shared blocks */
+  function pinnedWeek(spaceId) {
+    return posts(spaceId, 20).then(function (rs) {
+      return rs.filter(function (p) { return p.is_pinned && /^this week/i.test(p.name || ''); })[0] || null;
+    });
+  }
+  function weekCard(p, previewText) {
+    if (!p) {
+      return '<div class="pre">Preview note: the This week card appears here once a post titled ' +
+        '“This week…” is pinned in this space. ' + esc(previewText) + '</div>';
+    }
+    var paras = blocks(p).filter(function (b) { return b.type === 'paragraph' && b.text; })
+      .slice(0, 3).map(function (b) { return '<p>' + esc(b.text) + '</p>'; }).join('');
+    var title = (p.name || '').replace(/^this week[:·\s-]*/i, '') || 'This week';
+    return '<div class="card"><p class="lab">This week</p><span class="h2">' + esc(title) + '</span>' +
+      paras + '</div>';
+  }
+  function helpCard(ns) {
+    return '<div class="card help"><p class="lab">Help</p>' +
+      '<a class="row" href="' + URLS.nova + '">Ask Nova</a>' +
+      '<a class="row" href="' + URLS.call + '" target="_blank" rel="noopener">Book a Call</a>' +
+      '<a class="row" href="' + URLS.report + '">Report a Concern</a></div>';
+  }
+  function monthCard(key) {
+    var m = MONTH && MONTH[key];
+    if (!m || !m.title) return '';
+    var body = String(m.body || '');
+    if (key === 'home') body = body.split(/(?<=\.)\s+/).slice(0, 2).join(' ');
+    return '<div class="card"><p class="lab">This month · ' + esc(m.stamp || '') + '</p>' +
+      '<span class="h2">' + esc(m.title) + '</span><p>' + esc(body) + '</p></div>';
+  }
+
+  /* ---------------------------------------------------------- main Home */
+  function mainHome(root) {
+    root.className = 'v2';
+    root.innerHTML =
+      '<div class="hd"><div class="rule"></div><p class="lab">Constellations member portal</p>' +
+      '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p></div>' +
+      '<div class="body"><div id="v2-week"></div><div id="v2-up"></div><div id="v2-month">' +
+      monthCard('home') + '</div><div id="v2-new"></div>' + helpCard(false) + '</div>';
+    pinnedWeek(SP.home).then(function (p) {
+      root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
+    }).catch(function () {});
+    posts(SP.gath, 20).then(function (rs) {
+      var list = evs(rs).slice(0, 3);
+      if (!list.length) return;
+      root.querySelector('#v2-up').innerHTML = '<div class="card"><p class="lab">Coming up</p>' +
+        list.map(function (e) {
+          var img = e.p.cover_image_url || e.p.cardview_thumbnail_url || '';
+          return '<a class="ev" href="' + esc(postUrl(e.p)) + '"><span class="img"' +
+            (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '></span><span><b>' +
+            esc(e.p.name) + '</b><span class="meta">' + esc(fmt(e.starts, { month: 'short', day: 'numeric' })) +
+            ' · ' + (/person/i.test(e.kind) ? 'In person' : 'Virtual') + '</span></span></a>';
+        }).join('') + '<a class="go" href="' + URLS.calendar + '">See the full calendar →</a></div>';
+    }).catch(function () {});
+    posts(SP.home, 20).then(function (rs) {
+      var p = rs.filter(function (x) { return /^please welcome/i.test(x.name || ''); })[0];
+      if (!p) return;
+      var b = blocks(p), out = [];
+      for (var i = 0; i < b.length; i++) {
+        if (b[i].type === 'heading' && b[i].text && !/new members/i.test(b[i].text)) {
+          var meta = '';
+          for (var j = i + 1; j < Math.min(i + 3, b.length); j++) if (b[j].bold && b[j].type === 'paragraph') { meta = b[j].text; break; }
+          out.push('<p class="mem"><b>' + esc(b[i].text) + '</b>' + (meta ? ' · ' + esc(meta) : '') + '</p>');
+        }
+      }
+      if (!out.length) return;
+      root.querySelector('#v2-new').innerHTML = '<div class="card"><p class="lab">New members</p>' +
+        out.join('') + '<a class="go" href="' + esc(postUrl(p)) + '">Read their introductions →</a></div>';
+    }).catch(function () {});
+  }
+
+  /* ---------------------------------------------------------- North Star Home */
+  function nsHome(root) {
+    root.className = 'v2 ns';
+    var now = new Date(), e = et(now), s = chatState(now);
+    var nowHTML = s.open
+      ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>The chat is open now, until ' +
+        esc(s.c.label.split(' to ')[1]) + ' ET</span>'
+      : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
+    root.innerHTML =
+      '<div class="hd"><div class="rule"></div><p class="lab">North Star</p>' +
+      '<span class="t1">Welcome back</span><p class="sub">Here is your week.</p>' + nowHTML + '</div>' +
+      '<div class="body"><div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
+      monthCard('northstar') + helpCard(true) + '</div>';
+    pinnedWeek(SP.nshome).then(function (p) {
+      root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
+    }).catch(function () {});
+    /* Monday of this week, Eastern time. */
+    var offset = (e.wd + 6) % 7;
+    var monday = new Date(Date.UTC(e.y, e.m - 1, e.d - offset, 12));
+    posts(SP.nsgath, 30).catch(function () { return []; }).then(function (rs) {
+      var list = evs(rs);
+      var rows = [];
+      for (var i = 0; i < 7; i++) {
+        var day = new Date(monday.getTime() + i * 864e5), wd = (i + 1) % 7;
+        var key = day.toISOString().slice(0, 10);
+        var items = [];
+        list.forEach(function (ev) {
+          var k = fmt(ev.starts, { year: 'numeric', month: '2-digit', day: '2-digit' });
+          var iso = k.slice(6, 10) + '-' + k.slice(0, 2) + '-' + k.slice(3, 5);
+          if (iso === key) items.push({ at: et(new Date(ev.starts)).min, html: '<span class="dot" style="background:var(--lg)"></span><a href="' +
+            esc(postUrl(ev.p)) + '">' + esc(time(ev.starts)) + ' ' + esc(ev.p.name) + '</a>' });
+        });
+        CHAT.forEach(function (c) {
+          if (c.day === wd) items.push({ at: c.from, html: '<span class="dot" style="background:var(--bl)"></span><a href="' +
+            URLS.chat + '">' + esc(c.label) + ' Chat</a>' });
+        });
+        items.sort(function (a, b) { return a.at - b.at; });
+        var today = i === offset;
+        rows.push('<div class="dy' + (today ? ' today' : '') + '"><span class="dn">' +
+          DAYS[wd].slice(0, 3).toUpperCase() + '</span><div>' + (today ? '<div class="tag">TODAY</div>' : '') +
+          (items.length ? items.map(function (x) { return '<div class="it">' + x.html + '</div>'; }).join('')
+            : '<span class="none">Nothing planned</span>') + '</div></div>');
+      }
+      var range = fmt(monday.toISOString(), { month: 'long', day: 'numeric' }) + ' to ' +
+        fmt(new Date(monday.getTime() + 6 * 864e5).toISOString(), { month: 'long', day: 'numeric' });
+      root.querySelector('#v2-wk').innerHTML = '<div class="card"><p class="lab">Your week</p><span class="h2">' +
+        esc(range) + '</span><div class="key"><span><span class="dot" style="background:var(--bl)"></span>Chat</span>' +
+        '<span><span class="dot" style="background:var(--lg)"></span>Event</span></div><div class="wk">' +
+        rows.join('') + '</div><p style="margin-top:12px"><a class="go" href="' + URLS.nscalendar +
+        '">See all North Star events →</a></p></div>';
+    });
+  }
+
+  /* ---------------------------------------------------------- North Star Discussion */
+  function nsChat(root) {
+    root.className = 'v2 ns';
+    var s = chatState(new Date());
+    var pill = s.open
+      ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>Open now, until ' +
+        esc(s.c.label.split(' to ')[1]) + ' ET</span>'
+      : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
+    root.innerHTML =
+      '<div class="hd" style="border-radius:6px"><div class="rule"></div><p class="lab">North Star</p>' +
+      '<span class="t1" style="font-size:44px">Discussion</span>' + pill + '</div>' +
+      '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
+      '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
+      '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
+      '<div class="st"><span class="num">3</span><span>No answer after two messages? Their turn now.</span></div>' +
+      '<p style="font:14px Inter,system-ui,sans-serif;color:var(--mu);margin-top:8px">Open Tuesday and Thursday ' +
+      '7:00 to 8:30 p.m. ET, Sunday 1:00 to 2:30 p.m. ET</p></div>';
+  }
+
+  /* ---------------------------------------------------------- mounting */
+  var PAGES = { '/c/welcome': mainHome, '/c/northstar': nsHome, '/c/nsdiscussions': nsChat };
+  function path() { return location.pathname.replace(/\/+$/, ''); }
+  function anchor() {
+    var n = document.getElementById('nvx-space');
+    if (n && n.parentElement) return n;
+    return document.querySelector('.react-page-space-show .flex.flex-col');
+  }
+  function hideOld() {
+    ['cst-home', 'cst-nshome'].forEach(function (id) {
+      var x = document.getElementById(id); if (x) x.style.display = 'none';
+    });
+    var n = document.getElementById('nvx-space'); if (n && n.style.display !== 'none') n.style.display = 'none';
+  }
+  function build() {
+    var fn = PAGES[path()];
+    if (!fn) return;
+    var have = document.getElementById('v2-root');
+    if (have) { hideOld(); return; }
+    var host = anchor();
+    if (!host || !host.parentElement) return;
+    style();
+    var root = document.createElement('div');
+    root.id = 'v2-root'; root.setAttribute('data-v2', VERSION);
+    host.parentElement.insertBefore(root, host);
+    hideOld();
+    fn(root);
+  }
+  function teardown() {
+    var r = document.getElementById('v2-root'); if (r) r.remove();
+    var n = document.getElementById('nvx-space'); if (n) n.style.display = '';
+  }
+  var last = null;
+  function tick() {
+    var p = path();
+    if (p !== last) { last = p; teardown(); }
+    build();
+  }
+  fetch('https://joinconstellations.github.io/constellations-portal/month.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); }).then(function (j) { MONTH = j; teardown(); tick(); })
+    .catch(function () {});
+  tick();
+  setInterval(tick, 500);
+  window.addEventListener('popstate', tick);
+  window.__CST_V2 = VERSION;
+})();
