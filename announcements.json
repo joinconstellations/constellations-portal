@@ -12,7 +12,15 @@
     "label": "Friendly reminder",
     "title": "Community Guidelines",
     "items": [
-      { "bold": "Two Message Rule.", "text": "Send one message and one friendly follow-up. If there is still no answer, stop. The next turn belongs to them. Reaching out too much can make someone feel pressured or overwhelmed. If someone asks you to stop, stop right away." },
+      {
+        "bold": "Two Message Rule.",
+        "text": "Send one message and one friendly follow-up. If there is still no answer, stop. The next turn belongs to them. Reaching out too much can make someone feel pressured or overwhelmed. If someone asks you to stop, stop right away.",
+        "link_text": "Read about the Two Message Rule",
+        "link": {
+          "main": "/c/articles/one-more-message-then-stop",
+          "northstar": "/c/nsarticles/north-star-one-more-message-then-stop"
+        }
+      },
       { "bold": "No sexual content.", "text": "Sexual messages, images and requests are not allowed anywhere in the portal." }
     ]
   }
