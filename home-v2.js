@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.8.2';
+  var VERSION = 'v2-0.8.3';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -34,7 +34,7 @@
   }
   function artCredit(k) {
     var a = ART[k];
-    return '<a class="cred" href="' + a.url + '" target="_blank" rel="noopener">Art: <i>' + esc(a.title) + '</i> by Justin Valenti →</a>';
+    return '<a class="cred" href="' + a.url + '" target="_blank" rel="noopener">Art: <i>' + esc(a.title) + '</i> by Justin Valenti, <span style="white-space:nowrap">Constellations Resident Artist →</span></a>';
   }
 
   /* ---------------------------------------------------------- helpers */
