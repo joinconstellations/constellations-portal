@@ -178,5 +178,5 @@
     }
   ],
   "ns_videos_live": true,
-  "ann_layout_live": false
+  "ann_layout_live": true
 }
