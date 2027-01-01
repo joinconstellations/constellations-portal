@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.1';
+  var VERSION = 'v2-0.6.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -299,7 +299,7 @@
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
       '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
-      '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + artCredit('ns') + '</div>' +
+      '<span class="t1">North Star</span><p class="sub">For North Star members of Constellations</p>' + nowHTML + artCredit('ns') + '</div>' +
       '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
       remCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
