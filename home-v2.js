@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.8';
+  var VERSION = 'v2-0.6.9';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -166,6 +166,9 @@
     '.v2 a.go{font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--nv)!important;text-decoration:none}',
     '.v2 a.btn{display:inline-block;background:var(--nv);color:var(--pp)!important;text-decoration:none;',
     'font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;padding:11px 18px;border-radius:6px;margin-top:8px}',
+    '.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
+    '.v2 .vid{position:relative;padding-top:56.25%;margin:10px 0 6px;border-radius:6px;overflow:hidden;background:#000}',
+    '.v2 .vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}',
     '.v2 .ev{display:flex;gap:16px;align-items:center;margin:14px 0;text-decoration:none;color:inherit}',
     '.v2 .ev .img{width:96px;height:60px;border-radius:4px;background:var(--pb) center/cover no-repeat;flex-shrink:0}',
     '.v2 .ev b{display:block;font-weight:600;color:var(--ik)}',
@@ -218,6 +221,20 @@
     var title = (p.name || '').replace(/^this week[:·\s-]*/i, '') || 'This week';
     return '<div class="card"><p class="lab">This week</p><span class="h2">' + esc(title) + '</span>' +
       paras + '</div>';
+  }
+  /* Featured videos (North Star Home). List in announcements.json "ns_videos":
+     [{ "title": "...", "id": "<YouTube id>", "note": "..." }]. Admins only until "ns_videos_live": true. */
+  function videosCard() {
+    var list = (ANN && ANN.ns_videos) || [];
+    if (!list.length) return '';
+    var u = window.circleUser || {};
+    var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
+    if (!ANN.ns_videos_live && !staff) return '';
+    return '<div class="card"><p class="lab">Featured videos</p>' + list.map(function (x) {
+      return '<p class="vt"><b>' + esc(x.title) + '</b>' + (x.note ? '<span class="meta">' + esc(x.note) + '</span>' : '') + '</p>' +
+        '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?rel=0" title="' + esc(x.title) +
+        '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    }).join('') + '</div>';
   }
   function helpCard(ns) {
     return '<div class="card help"><p class="lab">Help</p>' +
@@ -303,7 +320,7 @@
       '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">For North Star members of Constellations</p>' + nowHTML + artCredit('ns') + '</div>' +
       '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
-      remCard('northstar') + helpCard(true) + '</div>';
+      videosCard() + remCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
