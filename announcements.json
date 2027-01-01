@@ -1,21 +1,38 @@
 {
   "announcements": [
     {
-      "tracks": ["main", "northstar"],
-      "until": "2027-01-31",
+      "tracks": [
+        "main"
+      ],
       "title": "Member Coaching Session: 2027 Goals · Complimentary in January",
       "text": "During January only, each member can book one complimentary one-on-one session to set goals for 2027 and plan the first steps toward them.",
+      "cta": "Book a Call",
+      "url": "https://joinconstellations.as.me/",
+      "until": "2027-01-31"
+    },
+    {
+      "tracks": [
+        "northstar"
+      ],
+      "until": "2027-01-31",
+      "title": "Member Coaching Session: 2027 Goals · Free in January",
+      "text": "In January, you can book one free session to talk one-on-one about your goals for 2027. The offer ends January 31, and each member can book one session.",
       "cta": "Book a Call",
       "url": "https://joinconstellations.as.me/"
     },
     {
-      "tracks": ["main", "northstar"],
+      "tracks": [
+        "main",
+        "northstar"
+      ],
       "until": "2027-01-04",
       "title": "New Year Kickoff · Sunday, January 3 · Canceled",
       "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar."
     },
     {
-      "tracks": ["main"],
+      "tracks": [
+        "main"
+      ],
       "until": "2027-02-09",
       "title": "Awkwardly Yours · Tuesday, February 9 · 25% off for members",
       "text": "A Harrington Matchmaking Valentine's evening for professional singles in Arlington, VA, 6:30 to 8:30 p.m. Use code CONSTELLATIONS25 on Eventbrite for 25% off your ticket.",
@@ -23,9 +40,14 @@
       "url": "https://www.eventbrite.com/e/2006930485106"
     }
   ],
-  "hide_events": [36881913, 36882059],
+  "hide_events": [
+    36881913,
+    36882059
+  ],
   "reminder": {
-    "tracks": ["northstar"],
+    "tracks": [
+      "northstar"
+    ],
     "label": "Friendly reminder",
     "title": "Community Guidelines",
     "items": [
@@ -38,7 +60,10 @@
           "northstar": "/c/nsarticles/north-star-one-more-message-then-stop"
         }
       },
-      { "bold": "No sexual content.", "text": "Sexual messages, images and requests are not allowed anywhere in the portal." }
+      {
+        "bold": "No sexual content.",
+        "text": "Sexual messages, images and requests are not allowed anywhere in the portal."
+      }
     ]
   }
 }
