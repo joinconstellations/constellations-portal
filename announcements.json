@@ -23,12 +23,23 @@
     },
     {
       "tracks": [
-        "main",
+        "main"
+      ],
+      "until": "2027-01-04",
+      "title": "New Year Kickoff · Sunday, January 3 · Canceled",
+      "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar.",
+      "cta": "View Gatherings",
+      "url": "/c/events"
+    },
+    {
+      "tracks": [
         "northstar"
       ],
       "until": "2027-01-04",
       "title": "New Year Kickoff · Sunday, January 3 · Canceled",
-      "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar."
+      "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming North Star gatherings are on the Gatherings page.",
+      "cta": "View Gatherings",
+      "url": "/c/nsgatherings"
     },
     {
       "tracks": [
