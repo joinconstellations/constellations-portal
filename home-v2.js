@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.0';
+  var VERSION = 'v2-0.7.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -470,19 +470,27 @@
         });
       });
     } catch (e) {}
-    /* North Star Members sidebar section: collapsed once by default for anyone who has not
-       visited a North Star page, so it sits quietly for main-track members. Visiting a North
-       Star page marks the member as North Star in this browser, and their own expand/collapse
-       choice is always left alone after that. */
+    /* North Star Members sidebar section: kept folded for anyone who has not visited a North
+       Star page (Circle does not remember folds, so this runs on every page). Visiting a North
+       Star page marks the browser as North Star; a member who opens the section themselves
+       keeps it open. */
     try {
       var nsPage = /^\/c\/(northstar|nsdiscussions|nsarticles|nsgatherings|ns-community|nsnova)/.test(path());
       if (nsPage) localStorage.setItem('cst-ns-seen', '1');
-      if (!nsPage && !localStorage.getItem('cst-ns-seen') && !localStorage.getItem('cst-ns-folded')) {
-        var g = document.getElementById('space-group-north-star');
-        var btn = g && g.querySelector('button[aria-expanded]');
-        if (btn) {
-          if (btn.getAttribute('aria-expanded') === 'true') btn.click();
-          localStorage.setItem('cst-ns-folded', '1');
+      var g = document.getElementById('space-group-north-star');
+      var btn = g && g.querySelector('button[aria-expanded]');
+      if (btn) {
+        if (!btn.__cstBound) {
+          btn.__cstBound = 1;
+          btn.addEventListener('click', function () {
+            if (window.__cstAutoFold) return;
+            var me = this;
+            setTimeout(function () { try { localStorage.setItem('cst-ns-open', me.getAttribute('aria-expanded') === 'true' ? '1' : '0'); } catch (e) {} }, 60);
+          });
+        }
+        if (!nsPage && !localStorage.getItem('cst-ns-seen') && localStorage.getItem('cst-ns-open') !== '1' &&
+            btn.getAttribute('aria-expanded') === 'true') {
+          window.__cstAutoFold = 1; btn.click(); window.__cstAutoFold = 0;
         }
       }
     } catch (e) {}
