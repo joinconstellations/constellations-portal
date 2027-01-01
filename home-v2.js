@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.1';
+  var VERSION = 'v2-0.7.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -166,6 +166,7 @@
     '.v2 a.go{font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--nv)!important;text-decoration:none}',
     '.v2 a.btn{display:inline-block;background:var(--nv);color:var(--pp)!important;text-decoration:none;',
     'font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;padding:11px 18px;border-radius:6px;margin-top:8px}',
+    '.v2 .hrs p{margin:8px 0;font-size:19px}.v2 .hrs b{display:inline-block;min-width:118px;font-weight:600;color:var(--nv)}',
     '.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
     '.v2 .vid{position:relative;padding-top:56.25%;margin:10px 0 6px;border-radius:6px;overflow:hidden;background:#000}',
     '.v2 .vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}',
@@ -375,8 +376,10 @@
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
       '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
       '<div class="st"><span class="num">3</span><span><b>Two Message Rule.</b> No answer after two messages? Their turn now.</span></div>' +
-      '<p style="font:14px Inter,system-ui,sans-serif;color:var(--mu);margin-top:8px">Open Tuesday and Thursday ' +
-      '7:00 to 8:30 p.m. ET, Sunday 1:00 to 2:30 p.m. ET</p></div>';
+      '</div><div class="card" style="margin-top:16px"><p class="lab">Open every week</p>' +
+      '<div class="hrs"><p><b>Tuesday</b>7:00 to 8:30 p.m. ET</p><p><b>Thursday</b>7:00 to 8:30 p.m. ET</p>' +
+      '<p><b>Sunday</b>1:00 to 2:30 p.m. ET</p></div>' +
+      '<p style="margin-top:12px">A moderator is in the Chat Room during these times.</p></div>';
   }
 
 
@@ -469,6 +472,18 @@
           if (c && c.style.display !== 'none') c.style.display = 'none';
         });
       });
+    } catch (e) {}
+    /* North Star Chat Room: show only the latest few messages. */
+    try {
+      if (path() === '/c/nsdiscussions') {
+        var KEEP = 5, items = document.querySelectorAll('[data-testid="message-item"]');
+        if (items.length) {
+          var box = items[0].parentElement, n = 0;
+          while (box && box.querySelectorAll('[data-testid="message-item"]').length < items.length && n < 10) { box = box.parentElement; n++; }
+          var rows = [].filter.call(box ? box.children : [], function (k) { return k.querySelector('[data-testid="message-item"]') || k.getAttribute('data-testid') === 'message-item'; });
+          rows.forEach(function (r, i) { var hide = i < rows.length - KEEP; if ((r.style.display === 'none') !== hide) r.style.display = hide ? 'none' : ''; });
+        }
+      }
     } catch (e) {}
     /* North Star Members sidebar section: kept folded for anyone who has not visited a North
        Star page (Circle does not remember folds, so this runs on every page). Visiting a North
