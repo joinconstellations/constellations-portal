@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.5.1';
+  var VERSION = 'v2-0.6.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -23,6 +23,19 @@
   ];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTH = null, ANN = null;
+  var WP = 'https://i0.wp.com/jkvalenti2014.com/wp-content/uploads/';
+  var ART = {
+    main: { img: WP + '2025/07/IMG_4511.jpeg?w=1800&ssl=1', title: 'Eruption of Light', url: 'https://jkvalenti2014.com/product/eruption-of-light/', pos: 'center 40%' },
+    ns: { img: WP + '2025/06/img_4116.jpg?w=1800&ssl=1', title: 'Midnight Fields', url: 'https://jkvalenti2014.com/product/midnight-fields/', pos: 'center 45%' }
+  };
+  function artStyle(k) {
+    var a = ART[k];
+    return ' style="background-image:linear-gradient(90deg,rgba(26,34,56,.93) 0%,rgba(26,34,56,.86) 45%,rgba(26,34,56,.62) 100%),url(\'' + a.img + '\');background-position:' + a.pos + '"';
+  }
+  function artCredit(k) {
+    var a = ART[k];
+    return '<a class="cred" href="' + a.url + '" target="_blank" rel="noopener">Art: <i>' + esc(a.title) + '</i> by Justin Valenti →</a>';
+  }
 
   /* ---------------------------------------------------------- helpers */
   function esc(s) {
@@ -117,6 +130,9 @@
     '.v2 .card{background:#fff;border-left:3px solid var(--lg);border-radius:4px;padding:22px 24px;margin:0 0 22px}',
     '.v2 .card.help{border-left-color:var(--nv)}',
     '.v2 .card.ann{border-left-color:var(--nv)}',
+    '.v2 .hd.art{position:relative;background-size:cover;background-repeat:no-repeat}',
+    '.v2 .hd .cred{position:absolute;right:18px;bottom:12px;font:500 12px "Instrument Sans",Inter,system-ui,sans-serif;color:rgba(250,247,241,.82)!important;text-decoration:none;letter-spacing:.02em}',
+    '.v2 .hd .cred:hover{color:#fff!important;text-decoration:underline}',
     '.v2 .card.theme{border-left:0;border-top:4px solid var(--lg);padding:34px 36px 30px;margin-bottom:26px}',
     '.v2 .theme .tt{display:block;font:600 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--nv);margin:12px 0 16px}',
     '.v2 .theme .tb{font-size:20px;line-height:1.6;max-width:720px;margin:0 0 20px}',
@@ -236,8 +252,8 @@
   function mainHome(root) {
     root.className = 'v2';
     root.innerHTML =
-      '<div class="hd"><div class="rule"></div><p class="lab">Constellations member portal</p>' +
-      '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p></div>' +
+      '<div class="hd art"' + artStyle('main') + '><div class="rule"></div><p class="lab">Constellations member portal</p>' +
+      '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p>' + artCredit('main') + '</div>' +
       '<div class="body">' + themeCard('home') + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
       remCard('main') + '<div id="v2-new"></div>' + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
@@ -282,8 +298,8 @@
         esc(s.c.end) + ' ET</a>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd nshd"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
-      '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + '</div>' +
+      '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
+      '<span class="t1">North Star</span><p class="sub">You are in the North Star part of the Constellations portal.</p>' + nowHTML + artCredit('ns') + '</div>' +
       '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
       remCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
@@ -336,8 +352,8 @@
         esc(s.c.end) + ' ET</span>'
       : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
     root.innerHTML =
-      '<div class="hd nshd" style="border-radius:6px"><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
-      '<span class="t1" style="font-size:44px">Chat Room</span>' + pill + '</div>' +
+      '<div class="hd nshd art"' + artStyle('ns').replace('style="', 'style="border-radius:6px;') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
+      '<span class="t1" style="font-size:44px">Chat Room</span>' + pill + artCredit('ns') + '</div>' +
       '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
       '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
