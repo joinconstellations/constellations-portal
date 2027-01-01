@@ -31,7 +31,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.8.0';
+  var VERSION = '1.9.0';
 
   var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
              '<path d="M12 1l2.2 6.3L20.5 5l-3.1 5.9 6.6 1.1-6.6 1.1 3.1 5.9-6.3-2.3' +
@@ -53,15 +53,10 @@
     '/c/nsgatherings': {
       eyebrow: 'North Star',
       name: 'Gatherings',
-      lead: 'This is where you’ll sign up for events.',
-      lines: [
-        'North Star events are for adults who prefer more hands-on support, ' +
-        'shorter and more direct content, and clearer language and instructions.'
-      ],
       steps: [
-        'Find an event you want to go to.',
-        'Press *RSVP*. It changes to *Going*.',
-        'Open the event to see how to join. We also send you an email.'
+        'Find an event.',
+        'Press *RSVP*.',
+        'Open the event to see how to join.'
       ]
     }
   };
@@ -102,10 +97,12 @@
     '#cst-space-note h2{font-size:25px}',
     '#cst-space-note .cst-sn-lead{font-size:23px;margin-bottom:16px}',
     '#cst-space-note .cst-sn-panel{padding:16px 18px}',
-    '#cst-space-note h1.cst-sn-name{font-size:40px}',
+    '#cst-space-note h1.cst-sn-name{font-size:36px;margin-bottom:12px}#cst-space-note .cst-sn-rule{margin-bottom:6px}',
     '#cst-space-note ol.cst-sn-steps{grid-template-columns:1fr}',
+    '#cst-space-note .cst-sn-steps li{display:flex;align-items:baseline;gap:12px;font-size:19px}',
+    '#cst-space-note .cst-sn-num{display:inline;font-size:26px;margin:0}',
     '#cst-space-note .cst-sn-steps li,#cst-space-note .cst-sn-steps li+li{',
-    'padding:16px 0 4px;border-left:0}',
+    'padding:8px 0;border-left:0}',
     '#cst-space-note .cst-sn-steps li+li{border-top:1px solid var(--ha)}}'
   ].join('');
 
@@ -161,9 +158,9 @@
                    '<div class="cst-sn-rule" aria-hidden="true"></div>' : '') +
       (note.lead ? '<p class="cst-sn-lead">' + esc(note.lead) + '</p>' : '') +
       (note.heading ? '<h2>' + esc(note.heading) + '</h2>' : '') +
-      '<div class="cst-sn-panel">' +
-      (note.lines || []).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
-      '</div>' +
+      (note.lines && note.lines.length ? '<div class="cst-sn-panel">' +
+      note.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      '</div>' : '') +
       (note.steps ? '<ol class="cst-sn-steps">' + note.steps.map(function (t, i) {
         return '<li><span class="cst-sn-num" aria-hidden="true">' + (i + 1) + '</span>' +
                esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>') + '</li>';
