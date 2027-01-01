@@ -155,6 +155,10 @@
       }
     ]
   },
+  "voices": {
+    "main": { "space": 2860047, "post": 39825508, "lead": "Why autistic adults should care about politics, and where to start." },
+    "northstar": { "space": 2867665, "post": 39825521, "lead": "Why autistic adults should care about politics, and where to start." }
+  },
   "couples": {
     "northstar": [
       { "space": 2870142, "post": 36796195, "by": 0, "quote": "We just sort of flowed and connected. I just wanted to spend more time with her." },
