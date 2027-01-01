@@ -31,7 +31,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.9.0';
+  var VERSION = '1.9.1';
 
   var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
              '<path d="M12 1l2.2 6.3L20.5 5l-3.1 5.9 6.6 1.1-6.6 1.1 3.1 5.9-6.3-2.3' +
@@ -425,8 +425,9 @@
         '@media (max-width:767px){.cst-eb{font-size:16px}#cst-eb-more{font-size:16px}}';
       (document.head || document.documentElement).appendChild(st);
     }
-    /* Note pointing to the website Gatherings pages. Kate, 20 Nov 2026. */
-    if (!document.getElementById('cst-eb-more')) {
+    /* Note pointing to the website Gatherings pages (Kate, 20 Nov 2026) removed 1 Jan 2027:
+       members should RSVP only through the portal, or they may pay non-member fees. */
+    if (false) {
       var btns = document.querySelectorAll('button');
       for (var b = 0; b < btns.length; b++) {
         if (!/^(Upcoming|Past)$/.test((btns[b].textContent || '').trim())) continue;
