@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.4';
+  var VERSION = 'v2-0.6.5';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -98,6 +98,23 @@
       if (hit) return { open: false, c: hit, inDays: k };
     }
     return { open: false };
+  }
+  /* The Chat Room is hidden everywhere until announcements.json has "chat_start"
+     (YYYY-MM-DD). Before that date the pill names the opening day instead. */
+  function chatStart() { return ANN && ANN.chat_start ? String(ANN.chat_start) : ''; }
+  function todayKey(now) { var e = et(now); return e.y + '-' + ('0' + e.m).slice(-2) + '-' + ('0' + e.d).slice(-2); }
+  function chatPill(now, s, linked) {
+    var st = chatStart();
+    if (!st) return '';
+    if (todayKey(now) < st) {
+      var d = new Date(st + 'T12:00:00Z');
+      return '<span class="now"><span class="dot" style="background:var(--mu)"></span>The North Star Chat Room opens ' +
+        esc(fmt(d.toISOString(), { weekday: 'long', month: 'long', day: 'numeric' })) + '</span>';
+    }
+    if (s.open) return linked
+      ? '<a class="now" href="' + URLS.chat + '" style="text-decoration:none"><span class="dot" style="background:var(--gn)"></span>The North Star Chat Room is open now, until ' + esc(s.c.end) + ' ET</a>'
+      : '<span class="now"><span class="dot" style="background:var(--gn)"></span>The Chat Room is open now, until ' + esc(s.c.end) + ' ET</span>';
+    return '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
   }
   function nextLine(s) {
     if (!s.c) return '';
@@ -296,10 +313,7 @@
   function nsHome(root) {
     root.className = 'v2 ns';
     var now = new Date(), e = et(now), s = chatState(now);
-    var nowHTML = s.open
-      ? '<a class="now" href="' + URLS.chat + '" style="text-decoration:none"><span class="dot" style="background:var(--gn)"></span>The North Star Chat Room is open now, until ' +
-        esc(s.c.end) + ' ET</a>'
-      : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
+    var nowHTML = chatPill(now, s, true);
     root.innerHTML =
       '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">For North Star members of Constellations</p>' + nowHTML + artCredit('ns') + '</div>' +
@@ -324,7 +338,8 @@
           if (iso === key) items.push({ at: et(new Date(ev.starts)).min, html: '<span class="dot" style="background:var(--lg)"></span><a href="' +
             esc(postUrl(ev.p)) + '">' + esc(time(ev.starts)) + ' ' + esc(ev.p.name) + '</a>' });
         });
-        CHAT.forEach(function (c) {
+        var cs = chatStart();
+        if (cs && key >= cs) CHAT.forEach(function (c) {
           if (c.day === wd) items.push({ at: c.from, html: '<span class="dot" style="background:var(--nv)"></span><a href="' +
             URLS.chat + '">North Star Chat Room, ' + esc(c.label) + '</a>' });
         });
@@ -338,7 +353,7 @@
       var range = fmt(monday.toISOString(), { month: 'long', day: 'numeric' }) + ' to ' +
         fmt(new Date(monday.getTime() + 6 * 864e5).toISOString(), { month: 'long', day: 'numeric' });
       root.querySelector('#v2-wk').innerHTML = '<div class="card"><p class="lab">Your week</p><span class="h2">' +
-        esc(range) + '</span><div class="key"><span><span class="dot" style="background:var(--nv)"></span>Chat Room</span>' +
+        esc(range) + '</span><div class="key">' + (chatStart() ? '<span><span class="dot" style="background:var(--nv)"></span>Chat Room</span>' : '') +
         '<span><span class="dot" style="background:var(--lg)"></span>Event</span></div><div class="wk">' +
         rows.join('') + '</div><p style="margin-top:12px"><a class="go" href="' + URLS.nscalendar +
         '">See all North Star events →</a></p></div>';
@@ -350,10 +365,7 @@
     root.className = 'v2 ns chat';
     root.style.padding = '12px 12px 0';
     var s = chatState(new Date());
-    var pill = s.open
-      ? '<span class="now"><span class="dot" style="background:var(--gn)"></span>The Chat Room is open now, until ' +
-        esc(s.c.end) + ' ET</span>'
-      : '<span class="now"><span class="dot" style="background:var(--mu)"></span>' + esc(nextLine(s)) + '</span>';
+    var pill = chatPill(new Date(), s, false);
     root.innerHTML =
       '<div class="hd nshd art"' + artStyle('ns').replace('style="', 'style="border-radius:6px;') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
       '<span class="t1" style="font-size:44px">Chat Room</span>' + pill + artCredit('ns') + '</div>' +
