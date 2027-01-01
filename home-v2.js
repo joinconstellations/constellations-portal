@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.8';
+  var VERSION = 'v2-0.7.9';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -484,7 +484,8 @@
       }
       var cu = window.circleUser || {};
       var isStaff = String(cu.isAdmin) === 'true' || String(cu.isModerator) === 'true';
-      var lock = path() === '/c/nsdiscussions' && !isStaff;
+      var asMember = false; try { asMember = localStorage.getItem('cst-view-as-member') === '1'; } catch (e2) {}
+      var lock = path() === '/c/nsdiscussions' && (!isStaff || asMember);
       document.documentElement.classList.toggle('cst-chatlock', lock);
       if (lock) { var sw = document.getElementById('scrollWrapper'); if (sw) sw.scrollTop = sw.scrollHeight; }
     } catch (e) {}
