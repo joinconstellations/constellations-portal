@@ -9,7 +9,20 @@
       "text": "During January only, each member can book one complimentary one-on-one session to set goals for 2027 and plan the first steps toward them.",
       "cta": "Book a Call",
       "url": "https://joinconstellations.as.me/",
-      "until": "2027-01-31"
+      "until": "2027-01-31",
+      "tag": "Coaching",
+      "short": "Member Coaching Session: 2027 Goals",
+      "lead": "Book one complimentary one-on-one session to set goals for 2027 and plan your first steps.",
+      "rows": [
+        [
+          "Available",
+          "January only"
+        ],
+        [
+          "Limit",
+          "One session per member"
+        ]
+      ]
     },
     {
       "tracks": [
@@ -19,7 +32,20 @@
       "title": "Member Coaching Session: 2027 Goals · Free in January",
       "text": "In January, you can book one free session to talk one-on-one about your goals for 2027. The offer ends January 31, and each member can book one session.",
       "cta": "Book a Call",
-      "url": "https://joinconstellations.as.me/"
+      "url": "https://joinconstellations.as.me/",
+      "tag": "Coaching",
+      "short": "Free Coaching Session",
+      "lead": "You can book one free session to talk one-on-one about your goals for 2027.",
+      "rows": [
+        [
+          "Book by",
+          "January 31"
+        ],
+        [
+          "Limit",
+          "One session per member"
+        ]
+      ]
     },
     {
       "tracks": [
@@ -29,7 +55,10 @@
       "title": "New Year Kickoff · Sunday, January 3 · Canceled",
       "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming gatherings are on the Gatherings calendar.",
       "cta": "View Gatherings",
-      "url": "/c/events"
+      "url": "/c/events",
+      "tag": "Canceled",
+      "short": "New Year Kickoff",
+      "lead": "The New Year Kickoff on Sunday, January 3 is canceled."
     },
     {
       "tracks": [
@@ -39,7 +68,10 @@
       "title": "New Year Kickoff · Sunday, January 3 · Canceled",
       "text": "Due to unforeseen circumstances, the New Year Kickoff is canceled. Upcoming North Star gatherings are on the Gatherings page.",
       "cta": "View Gatherings",
-      "url": "/c/nsgatherings"
+      "url": "/c/nsgatherings",
+      "tag": "Canceled",
+      "short": "New Year Kickoff",
+      "lead": "The New Year Kickoff on Sunday, January 3 is canceled."
     },
     {
       "tracks": [
@@ -48,8 +80,25 @@
       "until": "2027-02-09",
       "title": "Awkwardly Yours · Tuesday, February 9 · 25% off for members",
       "text": "A Harrington Matchmaking Valentine's evening for professional singles in Arlington, VA, 6:30 to 8:30 p.m. Use code CONSTELLATIONS25 on Eventbrite for 25% off your ticket.",
-      "cta": "Get your ticket on Eventbrite",
-      "url": "https://www.eventbrite.com/e/2006930485106"
+      "cta": "Get Tickets",
+      "url": "https://www.eventbrite.com/e/2006930485106",
+      "tag": "Harrington Matchmaking",
+      "short": "Awkwardly Yours",
+      "lead": "Harrington Matchmaking is hosting a Valentine’s evening for professional singles.",
+      "rows": [
+        [
+          "When",
+          "Tuesday, February 9, 6:30 to 8:30 p.m."
+        ],
+        [
+          "Where",
+          "Arlington, Virginia"
+        ],
+        [
+          "Member code",
+          "CONSTELLATIONS25 for 25% off"
+        ]
+      ]
     },
     {
       "tracks": [
@@ -58,8 +107,33 @@
       "until": "2027-01-23",
       "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23",
       "text": "A Harrington Matchmaking talent show in Kensington, Maryland, from 2:00 to 5:00 p.m. You can perform or simply come to watch. On Eventbrite, use code CMEMBER for a free Audience Ticket, or CMEMBER50 for half off a Spotlight Performance ticket. Unfortunately, this venue is not wheelchair accessible.",
-      "cta": "Get your ticket on Eventbrite",
-      "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501"
+      "cta": "Get Tickets",
+      "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501",
+      "tag": "Harrington Matchmaking",
+      "short": "Talent Show",
+      "lead": "Harrington Matchmaking is hosting a talent show! You can perform or come to watch.",
+      "rows": [
+        [
+          "When",
+          "Saturday, January 23, 2:00 to 5:00 p.m."
+        ],
+        [
+          "Where",
+          "Kensington, Maryland"
+        ],
+        [
+          "Watch for free",
+          "Use code CMEMBER"
+        ],
+        [
+          "Perform for half off",
+          "Use code CMEMBER50"
+        ],
+        [
+          "Please note",
+          "The venue is not wheelchair accessible."
+        ]
+      ]
     }
   ],
   "hide_events": [
@@ -103,5 +177,6 @@
       "note": "From AMAZE.org"
     }
   ],
-  "ns_videos_live": true
+  "ns_videos_live": true,
+  "ann_layout_live": false
 }
