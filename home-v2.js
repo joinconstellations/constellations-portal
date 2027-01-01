@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.2';
+  var VERSION = 'v2-0.7.3';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -472,18 +472,6 @@
           if (c && c.style.display !== 'none') c.style.display = 'none';
         });
       });
-    } catch (e) {}
-    /* North Star Chat Room: show only the latest few messages. */
-    try {
-      if (path() === '/c/nsdiscussions') {
-        var KEEP = 5, items = document.querySelectorAll('[data-testid="message-item"]');
-        if (items.length) {
-          var box = items[0].parentElement, n = 0;
-          while (box && box.querySelectorAll('[data-testid="message-item"]').length < items.length && n < 10) { box = box.parentElement; n++; }
-          var rows = [].filter.call(box ? box.children : [], function (k) { return k.querySelector('[data-testid="message-item"]') || k.getAttribute('data-testid') === 'message-item'; });
-          rows.forEach(function (r, i) { var hide = i < rows.length - KEEP; if ((r.style.display === 'none') !== hide) r.style.display = hide ? 'none' : ''; });
-        }
-      }
     } catch (e) {}
     /* North Star Members sidebar section: kept folded for anyone who has not visited a North
        Star page (Circle does not remember folds, so this runs on every page). Visiting a North
