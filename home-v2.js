@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.3';
+  var VERSION = 'v2-0.6.4';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -178,7 +178,7 @@
     'font:600 13px/26px "Instrument Sans",Inter,system-ui,sans-serif;text-align:center;margin-top:2px}',
     '@media (max-width:640px){.v2.ns .hd{padding-left:22px;padding-top:84px}.v2 .bigstar{left:22px;top:24px;width:44px;height:44px}.v2 .hd{padding:32px 22px 28px}.v2 .t1{font-size:40px}',
     '.v2 .body{padding:20px 14px 6px}.v2 .card{padding:18px 18px}.v2 .h2{font-size:24px}.v2{padding-bottom:76px}',
-    '.v2.chat{padding-bottom:0}.v2.chat .hd{padding:16px 18px 16px 60px!important}.v2.chat .bigstar{left:18px;top:18px;width:28px;height:28px}',
+    '.v2 .hd .cred{position:static;display:block;margin-top:12px;text-align:right;font-size:11px}.v2.chat{padding-bottom:0}.v2.chat .hd{padding:16px 18px 16px 60px!important}.v2.chat .bigstar{left:18px;top:18px;width:28px;height:28px}',
     '.v2.chat .hd .lab{font-size:11px;margin:0}.v2.chat .t1{font-size:30px!important;margin:2px 0 8px}.v2.chat .now{font-size:13px;padding:6px 12px}',
     '.v2.chat .card{padding:12px 14px!important;margin-top:10px!important}.v2.chat .st{font-size:15px;padding:2px 0}.v2.chat .num{width:22px;height:22px;line-height:22px;font-size:12px}}'
   ].join('');
