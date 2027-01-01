@@ -155,6 +155,12 @@
       }
     ]
   },
+  "couples": {
+    "northstar": [
+      { "space": 2870142, "post": 36796195, "by": 0, "quote": "We just sort of flowed and connected. I just wanted to spend more time with her." },
+      { "space": 2862303, "post": 36794825, "by": 1, "quote": "Keep focusing on your goals and your life, and someone will fit in." }
+    ]
+  },
   "ns_videos_intro": "Some of our members are transgender. We hope these videos will help everyone in our community understand what it means to be transgender and how to be a respectful, supportive friend.",
   "ns_videos": [
     {
