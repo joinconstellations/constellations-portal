@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.8.0';
+  var VERSION = 'v2-0.8.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -488,6 +488,16 @@
       var lock = path() === '/c/nsdiscussions' && (!isStaff || asMember);
       document.documentElement.classList.toggle('cst-chatlock', lock);
       if (lock) { var sw = document.getElementById('message-scroll-view'); if (sw && sw.scrollHeight - sw.clientHeight - sw.scrollTop > 2) sw.scrollTop = sw.scrollHeight; }
+    } catch (e) {}
+    /* Articles & Guides masthead (the masthead script lives in Circle's head snippet). */
+    try {
+      if (path() === '/c/articles') {
+        var mn = document.querySelector('.nvx-mast .nvx-name');
+        if (mn && mn.textContent !== 'Articles & Guides') mn.textContent = 'Articles & Guides';
+        var ms = document.querySelector('.nvx-mast .nvx-sub');
+        var sub = 'Guides for getting started, and writing about the things that matter most in life \u2014 how we relate to others, how we show up, and how we understand ourselves.';
+        if (ms && ms.textContent !== sub) ms.textContent = sub;
+      }
     } catch (e) {}
     /* Gatherings lists: show event covers whole (16:9) instead of Circle's 2.8:1 crop. */
     try {
