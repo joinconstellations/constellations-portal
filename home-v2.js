@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.8.4';
+  var VERSION = 'v2-0.8.5';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -174,6 +174,8 @@
     '.v2.chat{max-height:46vh;overflow-y:auto;flex-shrink:0}.v2.chat .chatinfo{margin-top:12px;padding:16px 20px}.v2.chat .hrs p{margin:4px 0;font-size:17px}.v2.chat .mod{margin:8px 0 0;font-size:15px;color:var(--mu)}',
     '.v2 .how{margin-top:10px}.v2 .how summary{cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:var(--nv)}.v2 .how .st{margin-top:8px}',
     '.v2 .hrs p{margin:8px 0;font-size:19px}.v2 .hrs b{display:inline-block;min-width:118px;font-weight:600;color:var(--nv)}',
+    '.v2 .cpl{display:flex;gap:22px;align-items:flex-start;padding:16px 0}.v2 .cpl + .cpl{border-top:1px solid var(--ln);padding-top:22px}',
+    '.v2 .cpl img{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--pb)}.v2 .cq{font-size:20px;line-height:1.45;margin:8px 0 4px}.v2 .cw{font:600 13px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--gd);margin:0 0 12px}',
     '.v2 .vi{margin:10px 0 22px}.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
     '.v2 .vid{position:relative;padding-top:56.25%;margin:10px 0 6px;border-radius:6px;overflow:hidden;background:#000}',
     '.v2 .vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}',
@@ -205,7 +207,7 @@
     '.v2 .num{width:26px;height:26px;border-radius:13px;background:var(--nv);color:var(--pp);flex-shrink:0;',
     'font:600 13px/26px "Instrument Sans",Inter,system-ui,sans-serif;text-align:center;margin-top:2px}',
     '@media (max-width:640px){.v2.ns .hd{padding-left:22px;padding-top:84px}.v2 .bigstar{left:22px;top:24px;width:44px;height:44px}.v2 .hd{padding:32px 22px 28px}.v2 .t1{font-size:40px}',
-    '.v2 .body{padding:20px 14px 6px}.v2 .card{padding:18px 18px}.v2 .h2{font-size:24px}.v2{padding-bottom:76px}',
+    '.v2 .body{padding:20px 14px 6px}.v2 .card{padding:18px 18px}.v2 .cpl{gap:14px}.v2 .cpl img{width:112px}.v2 .cq{font-size:18px}.v2 .h2{font-size:24px}.v2{padding-bottom:76px}',
     '.v2 .hd .cred{position:static;display:block;margin-top:12px;text-align:right;font-size:11px}.v2.chat{padding-bottom:0}.v2.chat .hd{padding:16px 18px 16px 60px!important}.v2.chat .bigstar{left:18px;top:18px;width:28px;height:28px}',
     '.v2.chat .hd .lab{font-size:11px;margin:0}.v2.chat .t1{font-size:30px!important;margin:2px 0 8px}.v2.chat .now{font-size:13px;padding:6px 12px}',
     '.v2.chat .card{padding:12px 14px!important;margin-top:10px!important}.v2.chat .st{font-size:15px;padding:2px 0}.v2.chat .num{width:22px;height:22px;line-height:22px;font-size:12px}}'
@@ -245,6 +247,35 @@
         '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?rel=0" title="' + esc(x.title) +
         '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
     }).join('') + '</div>';
+  }
+  /* Constellations Couples: photo, one quote, link to the full story. List in
+     announcements.json "couples": [{ "space", "post", "by": 0|1, "quote" }].
+     Names and photos come from the Circle post itself, never from this repository.
+     A story the viewer cannot open is left out; no stories, no section. */
+  function couples(root, track) {
+    var box = root.querySelector('#v2-couples');
+    var list = ((ANN && ANN.couples) || {})[track] || [];
+    if (!box || !list.length) return;
+    var got = {};
+    list.forEach(function (c) {
+      if (!got[c.space]) got[c.space] = posts(c.space, 60).catch(function () { return []; });
+    });
+    Promise.all(list.map(function (c) {
+      return got[c.space].then(function (rs) {
+        var p = rs.filter(function (x) { return x.id === c.post; })[0];
+        if (!p) return '';
+        var who = String(p.name || '').split(/\s*&\s*/)[c.by || 0] || '';
+        var att = ((p.tiptap_body && p.tiptap_body.inline_attachments) || [])[0];
+        var v = (att && att.image_variants) || {};
+        var img = v.medium || v.large || v.original || (att && att.url) || p.cover_image_url || '';
+        return '<div class="cpl">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') +
+          '<div><span class="h2">' + esc(p.name) + '</span><p class="cq">\u201c' + esc(c.quote) + '\u201d</p>' +
+          '<p class="cw">' + esc(who) + '</p><a class="go" href="' + esc(postUrl(p)) + '">Read Their Story \u2192</a></div></div>';
+      });
+    })).then(function (h) {
+      h = h.join('');
+      if (h) box.innerHTML = '<div class="card"><p class="lab">Constellations Couples</p>' + h + '</div>';
+    });
   }
   function helpCard(ns) {
     return '<div class="card help"><p class="lab">Help</p>' +
@@ -349,7 +380,8 @@
       '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">For North Star members of Constellations</p>' + nowHTML + artCredit('ns') + '</div>' +
       '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
-      videosCard() + featCard('northstar') + remCard('northstar') + helpCard(true) + '</div>';
+      videosCard() + featCard('northstar') + remCard('northstar') + '<div id="v2-couples"></div>' + helpCard(true) + '</div>';
+    couples(root, 'northstar');
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
