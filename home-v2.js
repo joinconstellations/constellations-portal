@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.3';
+  var VERSION = 'v2-0.7.4';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -166,6 +166,8 @@
     '.v2 a.go{font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;color:var(--nv)!important;text-decoration:none}',
     '.v2 a.btn{display:inline-block;background:var(--nv);color:var(--pp)!important;text-decoration:none;',
     'font:600 14px "Instrument Sans",Inter,system-ui,sans-serif;padding:11px 18px;border-radius:6px;margin-top:8px}',
+    '.v2.chat{max-height:46vh;overflow-y:auto;flex-shrink:0}.v2.chat .chatinfo{margin-top:12px;padding:16px 20px}.v2.chat .hrs p{margin:4px 0;font-size:17px}.v2.chat .mod{margin:8px 0 0;font-size:15px;color:var(--mu)}',
+    '.v2 .how{margin-top:10px}.v2 .how summary{cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:var(--nv)}.v2 .how .st{margin-top:8px}',
     '.v2 .hrs p{margin:8px 0;font-size:19px}.v2 .hrs b{display:inline-block;min-width:118px;font-weight:600;color:var(--nv)}',
     '.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
     '.v2 .vid{position:relative;padding-top:56.25%;margin:10px 0 6px;border-radius:6px;overflow:hidden;background:#000}',
@@ -371,15 +373,16 @@
     var pill = chatPill(new Date(), s, false);
     root.innerHTML =
       '<div class="hd nshd art"' + artStyle('ns').replace('style="', 'style="border-radius:6px;') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">North Star</p>' +
-      '<span class="t1" style="font-size:44px">Chat Room</span>' + pill + artCredit('ns') + '</div>' +
-      '<div class="card" style="margin-top:16px"><p class="lab">How to take part</p>' +
+      '<span class="t1" style="font-size:38px">Chat Room</span>' + pill + '</div>' +
+      '<div class="card chatinfo"><p class="lab">Open every week</p>' +
+      '<div class="hrs"><p><b>Tuesday</b>7:00 to 8:30 p.m. ET</p><p><b>Thursday</b>7:00 to 8:30 p.m. ET</p>' +
+      '<p><b>Sunday</b>1:00 to 2:30 p.m. ET</p></div>' +
+      '<p class="mod">A moderator is in the Chat Room during these times.</p>' +
+      '<details class="how"><summary>How to take part</summary>' +
       '<div class="st"><span class="num">1</span><span>Say hello, or answer someone’s question.</span></div>' +
       '<div class="st"><span class="num">2</span><span>Use @ and a name to reply to one person.</span></div>' +
       '<div class="st"><span class="num">3</span><span><b>Two Message Rule.</b> No answer after two messages? Their turn now.</span></div>' +
-      '</div><div class="card" style="margin-top:16px"><p class="lab">Open every week</p>' +
-      '<div class="hrs"><p><b>Tuesday</b>7:00 to 8:30 p.m. ET</p><p><b>Thursday</b>7:00 to 8:30 p.m. ET</p>' +
-      '<p><b>Sunday</b>1:00 to 2:30 p.m. ET</p></div>' +
-      '<p style="margin-top:12px">A moderator is in the Chat Room during these times.</p></div>';
+      '</details></div>';
   }
 
 
