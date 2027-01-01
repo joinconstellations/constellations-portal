@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.7';
+  var VERSION = 'v2-0.6.8';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -443,6 +443,16 @@
     var p = path();
     if (p !== last) { last = p; teardown(); }
     build();
+    /* Posts listed in announcements.json "hide_posts" (slugs) are hidden from feeds. */
+    try {
+      (ANN && ANN.hide_posts || []).forEach(function (slug) {
+        [].forEach.call(document.querySelectorAll('a[href*="/' + slug + '"]'), function (a) {
+          if (a.closest('#v2-root')) return;
+          var c = a.closest('[data-testid="post-container"]');
+          if (c && c.style.display !== 'none') c.style.display = 'none';
+        });
+      });
+    } catch (e) {}
     /* The track-based sidebar stays admin-only until the North Star access split is done. */
     var u = window.circleUser;
     if (u && (String(u.isAdmin) === 'true' || String(u.isModerator) === 'true')) { try { sidebar(); } catch (e) {} }
