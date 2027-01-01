@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.5';
+  var VERSION = 'v2-0.7.6';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -495,6 +495,15 @@
           if (c && c.style.display !== 'none') c.style.display = 'none';
         });
       });
+    } catch (e) {}
+    /* Gatherings lists: show event covers whole (16:9) instead of Circle's 2.8:1 crop. */
+    try {
+      if (!document.getElementById('cst-evcover')) {
+        var sc = document.createElement('style'); sc.id = 'cst-evcover';
+        sc.textContent = 'html.cst-ev .aspect-\\[2\\.8\\]{aspect-ratio:16/9!important}';
+        document.head.appendChild(sc);
+      }
+      document.documentElement.classList.toggle('cst-ev', /^\/c\/(events|nsgatherings)\/?$/.test(path()));
     } catch (e) {}
     /* North Star Members sidebar section: kept folded for anyone who has not visited a North
        Star page (Circle does not remember folds, so this runs on every page). Visiting a North
