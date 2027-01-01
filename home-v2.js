@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.5';
+  var VERSION = 'v2-0.6.6';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -275,7 +275,7 @@
       '<div class="hd art"' + artStyle('main') + '><div class="rule"></div><p class="lab">Constellations member portal</p>' +
       '<span class="t1">Welcome back</span>' + artCredit('main') + '</div>' +
       '<div class="body">' + themeCard('home') + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
-      remCard('main') + '<div id="v2-new"></div>' + helpCard(false) + '</div>';
+      remCard('main') + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
       root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
     }).catch(function () {});
@@ -291,21 +291,6 @@
             esc(e.p.name) + '</b><span class="meta">' + esc(fmt(e.starts, { month: 'short', day: 'numeric' })) +
             ' · ' + (/person/i.test(e.kind) ? 'In person' : 'Virtual') + '</span></span></a>';
         }).join('') + '<a class="go" href="' + URLS.calendar + '">See the full calendar →</a></div>';
-    }).catch(function () {});
-    posts(SP.home, 20).then(function (rs) {
-      var p = rs.filter(function (x) { return /^please welcome/i.test(x.name || ''); })[0];
-      if (!p) return;
-      var b = blocks(p), out = [];
-      for (var i = 0; i < b.length; i++) {
-        if (b[i].type === 'heading' && b[i].text && !/new members/i.test(b[i].text)) {
-          var meta = '';
-          for (var j = i + 1; j < Math.min(i + 3, b.length); j++) if (b[j].bold && b[j].type === 'paragraph') { meta = b[j].text; break; }
-          out.push('<p class="mem"><b>' + esc(b[i].text) + '</b>' + (meta ? ' · ' + esc(meta) : '') + '</p>');
-        }
-      }
-      if (!out.length) return;
-      root.querySelector('#v2-new').innerHTML = '<div class="card"><p class="lab">New members</p>' +
-        out.join('') + '<a class="go" href="' + esc(postUrl(p)) + '">Read their introductions →</a></div>';
     }).catch(function () {});
   }
 
