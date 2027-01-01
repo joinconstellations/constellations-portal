@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.9';
+  var VERSION = 'v2-0.8.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -477,9 +477,9 @@
        The message list cannot be scrolled up, so older history stays out of view.
        Admins and moderators keep normal scrolling for moderation. */
     try {
-      if (!document.getElementById('cst-chatlock')) {
-        var cl = document.createElement('style'); cl.id = 'cst-chatlock';
-        cl.textContent = 'html.cst-chatlock #scrollWrapper{overflow:hidden!important;overscroll-behavior:none;touch-action:none}';
+      if (!document.getElementById('cst-chatlock2')) {
+        var cl = document.createElement('style'); cl.id = 'cst-chatlock2';
+        cl.textContent = 'html.cst-chatlock #message-scroll-view{overflow:hidden!important;overscroll-behavior:none;touch-action:none}';
         document.head.appendChild(cl);
       }
       var cu = window.circleUser || {};
@@ -487,7 +487,7 @@
       var asMember = false; try { asMember = localStorage.getItem('cst-view-as-member') === '1'; } catch (e2) {}
       var lock = path() === '/c/nsdiscussions' && (!isStaff || asMember);
       document.documentElement.classList.toggle('cst-chatlock', lock);
-      if (lock) { var sw = document.getElementById('scrollWrapper'); if (sw) sw.scrollTop = sw.scrollHeight; }
+      if (lock) { var sw = document.getElementById('message-scroll-view'); if (sw && sw.scrollHeight - sw.clientHeight - sw.scrollTop > 2) sw.scrollTop = sw.scrollHeight; }
     } catch (e) {}
     /* Gatherings lists: show event covers whole (16:9) instead of Circle's 2.8:1 crop. */
     try {
