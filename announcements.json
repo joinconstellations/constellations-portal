@@ -103,12 +103,12 @@
         "northstar"
       ],
       "until": "2027-01-23",
+      "featured": true,
       "title": "Talent Show for Singles with IDD & Autism · Saturday, January 23",
       "text": "A Harrington Matchmaking talent show in Kensington, Maryland, from 2:00 to 5:00 p.m. You can perform or simply come to watch. On Eventbrite, use code CMEMBER for a free Audience Ticket, or CMEMBER50 for half off a Spotlight Performance ticket. Unfortunately, this venue is not wheelchair accessible.",
       "cta": "Get Tickets",
       "url": "https://www.eventbrite.com/e/talent-show-for-singles-with-idd-autism-2545-tickets-2005619027501",
-      "tag": "Harrington Matchmaking",
-      "short": "Talent Show",
+      "short": "Talent Show for Singles with IDD & Autism",
       "lead": "Harrington Matchmaking is hosting a talent show! You can perform or come to watch.",
       "rows": [
         [
@@ -117,19 +117,11 @@
         ],
         [
           "Where",
-          "Kensington, Maryland"
+          "Kensington, Maryland (not wheelchair accessible)"
         ],
         [
-          "Watch for free",
-          "Use code CMEMBER"
-        ],
-        [
-          "Perform for half off",
-          "Use code CMEMBER50"
-        ],
-        [
-          "Please note",
-          "The venue is not wheelchair accessible."
+          "Member codes",
+          "CMEMBER to watch for free\nCMEMBER50 to perform for half off"
         ]
       ]
     }
@@ -163,6 +155,7 @@
       }
     ]
   },
+  "ns_videos_intro": "Some of our members are transgender. We hope these videos will help everyone in our community understand what it means to be transgender and how to be a respectful, supportive friend.",
   "ns_videos": [
     {
       "title": "What Is Transgender?",
