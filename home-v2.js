@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.0';
+  var VERSION = 'v2-0.6.1';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -253,7 +253,7 @@
     root.className = 'v2';
     root.innerHTML =
       '<div class="hd art"' + artStyle('main') + '><div class="rule"></div><p class="lab">Constellations member portal</p>' +
-      '<span class="t1">Welcome back</span><p class="sub">Everything for this week, in one place.</p>' + artCredit('main') + '</div>' +
+      '<span class="t1">Welcome back</span>' + artCredit('main') + '</div>' +
       '<div class="body">' + themeCard('home') + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
       remCard('main') + '<div id="v2-new"></div>' + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
