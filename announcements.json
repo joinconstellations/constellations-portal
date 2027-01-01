@@ -79,5 +79,18 @@
         "text": "Sexual messages, images and requests are not allowed anywhere in the portal."
       }
     ]
-  }
+  },
+  "ns_videos": [
+    {
+      "title": "What Is Transgender?",
+      "id": "aUVrr7zWakk",
+      "note": "From AMAZE.org"
+    },
+    {
+      "title": "My Friend Is Transgender",
+      "id": "9DO7wSU1tCA",
+      "note": "From AMAZE.org"
+    }
+  ],
+  "ns_videos_live": false
 }
