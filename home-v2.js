@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.8.1';
+  var VERSION = 'v2-0.8.2';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -160,7 +160,7 @@
     '.v2 .anns{margin:28px 0 8px}.v2 .anns > .lab{margin:0 0 12px 4px}.v2 .an2{margin:0 0 20px!important}',
     '.v2 .an2 .tag{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:99px;background:var(--pb);font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--nv)}',
     '.v2 .an2 .ld{margin:8px 0 0}.v2 .arows{margin:14px 0 4px;border-top:1px solid var(--ln)}',
-    '.v2 .ar{margin:0;padding:10px 0;border-bottom:1px solid var(--ln)}.v2 .ar span{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:2px}',
+    '.v2 .ar{white-space:pre-line;margin:0;padding:10px 0;border-bottom:1px solid var(--ln)}.v2 .ar span{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:2px}',
     '.v2 .an2 .go{display:inline-block;margin-top:14px}',
     '.v2 .an{padding:4px 0 2px}.v2 .an + .an{border-top:1px solid var(--ln);margin-top:10px;padding-top:12px}',
     '.v2 .an b{display:block;font-weight:600;font-size:19px;color:var(--nv);margin:8px 0 4px}',
@@ -174,7 +174,7 @@
     '.v2.chat{max-height:46vh;overflow-y:auto;flex-shrink:0}.v2.chat .chatinfo{margin-top:12px;padding:16px 20px}.v2.chat .hrs p{margin:4px 0;font-size:17px}.v2.chat .mod{margin:8px 0 0;font-size:15px;color:var(--mu)}',
     '.v2 .how{margin-top:10px}.v2 .how summary{cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:var(--nv)}.v2 .how .st{margin-top:8px}',
     '.v2 .hrs p{margin:8px 0;font-size:19px}.v2 .hrs b{display:inline-block;min-width:118px;font-weight:600;color:var(--nv)}',
-    '.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
+    '.v2 .vi{margin:10px 0 22px}.v2 .vt{margin:16px 0 0}.v2 .vt .meta{display:block}',
     '.v2 .vid{position:relative;padding-top:56.25%;margin:10px 0 6px;border-radius:6px;overflow:hidden;background:#000}',
     '.v2 .vid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}',
     '.v2 .ev{display:flex;gap:16px;align-items:center;margin:14px 0;text-decoration:none;color:inherit}',
@@ -231,14 +231,16 @@
       paras + '</div>';
   }
   /* Featured videos (North Star Home). List in announcements.json "ns_videos":
-     [{ "title": "...", "id": "<YouTube id>", "note": "..." }]. Admins only until "ns_videos_live": true. */
+     [{ "title": "...", "id": "<YouTube id>", "note": "..." }]. Admins only until "ns_videos_live": true.
+     Optional "ns_videos_intro": one or two sentences above the videos on why they are featured. */
   function videosCard() {
     var list = (ANN && ANN.ns_videos) || [];
     if (!list.length) return '';
     var u = window.circleUser || {};
     var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
     if (!ANN.ns_videos_live && !staff) return '';
-    return '<div class="card"><p class="lab">Featured videos</p>' + list.map(function (x) {
+    return '<div class="card"><p class="lab">Featured videos</p>' +
+      (ANN.ns_videos_intro ? '<p class="vi">' + esc(ANN.ns_videos_intro) + '</p>' : '') + list.map(function (x) {
       return '<p class="vt"><b>' + esc(x.title) + '</b>' + (x.note ? '<span class="meta">' + esc(x.note) + '</span>' : '') + '</p>' +
         '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.id) + '?rel=0" title="' + esc(x.title) +
         '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
@@ -254,22 +256,26 @@
     var h = (ANN && ANN.hide_events) || [];
     return h.indexOf(p.id) > -1 || h.indexOf(p.event_id) > -1;
   }
-  function annCard(track) {
+  /* An announcement with "featured": true leaves Announcements and gets its own
+     "Featured Event" section just below. Same fields, tracks and dates. */
+  function featCard(track) { return annCard(track, true); }
+  function annCard(track, feat) {
     var today = new Date().toISOString().slice(0, 10);
     var list = ((ANN && ANN.announcements) || []).filter(function (a) {
-      return (!a.tracks || a.tracks.indexOf(track) > -1) && (!a.until || today <= a.until) && (!a.from || today >= a.from);
+      return !!a.featured === !!feat && (!a.tracks || a.tracks.indexOf(track) > -1) && (!a.until || today <= a.until) && (!a.from || today >= a.from);
     });
     if (!list.length) return '';
     var u = window.circleUser || {};
     var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
     var fresh = ANN.ann_layout_live || staff;
+    var head = feat ? 'Featured Event' : 'Announcements';
     function link(a) {
       return a.url ? '<a class="go" href="' + esc(a.url) + '"' + (/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : '') + '>' +
         esc(a.cta || 'Learn More') + ' \u2192</a>' : '';
     }
     if (fresh && list.some(function (a) { return a.rows || a.lead; })) {
       /* One separate card per announcement: tag, short title, one lead sentence, labeled rows, one link. */
-      return '<div class="anns"><p class="lab">Announcements</p>' + list.map(function (a) {
+      return '<div class="anns"><p class="lab">' + head + '</p>' + list.map(function (a) {
         var rows = (a.rows || []).map(function (r) { return '<p class="ar"><span>' + esc(r[0]) + '</span>' + esc(r[1]) + '</p>'; }).join('');
         return '<div class="card an2">' + (a.tag ? '<p class="tag">' + esc(a.tag) + '</p>' : '') +
           '<span class="h2">' + esc(a.short || a.title) + '</span>' +
@@ -277,7 +283,7 @@
           (rows ? '<div class="arows">' + rows + '</div>' : '') + link(a) + '</div>';
       }).join('') + '</div>';
     }
-    return '<div class="card ann"><p class="lab">Announcements</p>' + list.map(function (a) {
+    return '<div class="card ann"><p class="lab">' + head + '</p>' + list.map(function (a) {
       return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') + link(a) + '</div>';
     }).join('') + '</div>';
   }
@@ -314,7 +320,7 @@
     root.innerHTML =
       '<div class="hd art"' + artStyle('main') + '><div class="rule"></div><p class="lab">Constellations member portal</p>' +
       '<span class="t1">Welcome back</span>' + artCredit('main') + '</div>' +
-      '<div class="body">' + themeCard('home') + annCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
+      '<div class="body">' + themeCard('home') + annCard('main') + featCard('main') + '<div id="v2-week"></div><div id="v2-up"></div>' +
       remCard('main') + helpCard(false) + '</div>';
     pinnedWeek(SP.home).then(function (p) {
       root.querySelector('#v2-week').innerHTML = weekCard(p, 'Two or three lines on what is happening this week.');
@@ -342,7 +348,7 @@
     root.innerHTML =
       '<div class="hd nshd art"' + artStyle('ns') + '><svg class="bigstar" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><p class="lab">Welcome back</p>' +
       '<span class="t1">North Star</span><p class="sub">For North Star members of Constellations</p>' + nowHTML + artCredit('ns') + '</div>' +
-      '<div class="body">' + themeCard('northstar') + annCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
+      '<div class="body">' + themeCard('northstar') + annCard('northstar') + featCard('northstar') + '<div id="v2-nsweek-post"></div><div id="v2-wk"></div>' +
       videosCard() + remCard('northstar') + helpCard(true) + '</div>';
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
@@ -357,7 +363,7 @@
           return '<a class="ev" href="' + esc(postUrl(e.p)) + '">' +
             (img ? '<span class="img" style="background-image:url(\'' + esc(img) + '\')"></span>' : '') + '<span><b>' +
             esc(e.p.name) + '</b><span class="meta">' + esc(fmt(e.starts, { weekday: 'long', month: 'long', day: 'numeric' })) +
-            ' · ' + esc(time(e.starts)) + '</span></span></a>';
+            ' · ' + esc(time(e.starts)) + ' ET</span></span></a>';
         }).join('') + '<a class="go" href="' + URLS.nscalendar + '">See all North Star events →</a></div>';
     }).catch(function () {});
   }
