@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.4';
+  var VERSION = 'v2-0.7.5';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -157,6 +157,11 @@
     'text-decoration:none;font-size:18px;font-style:italic;max-width:720px}',
     '.v2 .theme .ask .lab{display:block;font-style:normal;margin-bottom:4px;color:var(--gd)}',
     '@media (max-width:640px){.v2 .card.theme{padding:24px 20px}.v2 .theme .tt{font-size:46px}.v2 .theme .tb{font-size:18px}}',
+    '.v2 .anns{margin:28px 0 8px}.v2 .anns > .lab{margin:0 0 12px 4px}.v2 .an2{margin:0 0 20px!important}',
+    '.v2 .an2 .tag{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:99px;background:var(--pb);font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--nv)}',
+    '.v2 .an2 .ld{margin:8px 0 0}.v2 .arows{margin:14px 0 4px;border-top:1px solid var(--ln)}',
+    '.v2 .ar{margin:0;padding:10px 0;border-bottom:1px solid var(--ln)}.v2 .ar span{display:block;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:2px}',
+    '.v2 .an2 .go{display:inline-block;margin-top:14px}',
     '.v2 .an{padding:4px 0 2px}.v2 .an + .an{border-top:1px solid var(--ln);margin-top:10px;padding-top:12px}',
     '.v2 .an b{display:block;font-weight:600;font-size:19px;color:var(--nv);margin:8px 0 4px}',
     '.v2 .card.rem{background:var(--s2)}',
@@ -255,10 +260,25 @@
       return (!a.tracks || a.tracks.indexOf(track) > -1) && (!a.until || today <= a.until) && (!a.from || today >= a.from);
     });
     if (!list.length) return '';
+    var u = window.circleUser || {};
+    var staff = String(u.isAdmin) === 'true' || String(u.isModerator) === 'true';
+    var fresh = ANN.ann_layout_live || staff;
+    function link(a) {
+      return a.url ? '<a class="go" href="' + esc(a.url) + '"' + (/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : '') + '>' +
+        esc(a.cta || 'Learn More') + ' \u2192</a>' : '';
+    }
+    if (fresh && list.some(function (a) { return a.rows || a.lead; })) {
+      /* One separate card per announcement: tag, short title, one lead sentence, labeled rows, one link. */
+      return '<div class="anns"><p class="lab">Announcements</p>' + list.map(function (a) {
+        var rows = (a.rows || []).map(function (r) { return '<p class="ar"><span>' + esc(r[0]) + '</span>' + esc(r[1]) + '</p>'; }).join('');
+        return '<div class="card an2">' + (a.tag ? '<p class="tag">' + esc(a.tag) + '</p>' : '') +
+          '<span class="h2">' + esc(a.short || a.title) + '</span>' +
+          (a.lead ? '<p class="ld">' + esc(a.lead) + '</p>' : (a.text ? '<p class="ld">' + esc(a.text) + '</p>' : '')) +
+          (rows ? '<div class="arows">' + rows + '</div>' : '') + link(a) + '</div>';
+      }).join('') + '</div>';
+    }
     return '<div class="card ann"><p class="lab">Announcements</p>' + list.map(function (a) {
-      return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') +
-        (a.url ? '<a class="go" href="' + esc(a.url) + '"' + (/^https?:/.test(a.url) ? ' target="_blank" rel="noopener"' : '') + '>' +
-          esc(a.cta || 'Learn More') + ' →</a>' : '') + '</div>';
+      return '<div class="an"><b>' + esc(a.title) + '</b>' + (a.text ? '<p>' + esc(a.text) + '</p>' : '') + link(a) + '</div>';
     }).join('') + '</div>';
   }
   function remCard(track) {
