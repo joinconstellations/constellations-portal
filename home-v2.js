@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.6';
+  var VERSION = 'v2-0.6.7';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -443,7 +443,9 @@
     var p = path();
     if (p !== last) { last = p; teardown(); }
     build();
-    try { sidebar(); } catch (e) {}
+    /* The track-based sidebar stays admin-only until the North Star access split is done. */
+    var u = window.circleUser;
+    if (u && (String(u.isAdmin) === 'true' || String(u.isModerator) === 'true')) { try { sidebar(); } catch (e) {} }
   }
   fetch('https://joinconstellations.github.io/constellations-portal/announcements.json?v=' + Date.now(), { cache: 'no-cache' })
     .then(function (r) { return r.json(); }).then(function (j) { ANN = j; teardown(); tick(); })
