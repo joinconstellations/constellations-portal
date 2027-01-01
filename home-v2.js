@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.6.9';
+  var VERSION = 'v2-0.7.0';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -469,6 +469,22 @@
           if (c && c.style.display !== 'none') c.style.display = 'none';
         });
       });
+    } catch (e) {}
+    /* North Star Members sidebar section: collapsed once by default for anyone who has not
+       visited a North Star page, so it sits quietly for main-track members. Visiting a North
+       Star page marks the member as North Star in this browser, and their own expand/collapse
+       choice is always left alone after that. */
+    try {
+      var nsPage = /^\/c\/(northstar|nsdiscussions|nsarticles|nsgatherings|ns-community|nsnova)/.test(path());
+      if (nsPage) localStorage.setItem('cst-ns-seen', '1');
+      if (!nsPage && !localStorage.getItem('cst-ns-seen') && !localStorage.getItem('cst-ns-folded')) {
+        var g = document.getElementById('space-group-north-star');
+        var btn = g && g.querySelector('button[aria-expanded]');
+        if (btn) {
+          if (btn.getAttribute('aria-expanded') === 'true') btn.click();
+          localStorage.setItem('cst-ns-folded', '1');
+        }
+      }
     } catch (e) {}
     /* The track-based sidebar stays admin-only until the North Star access split is done. */
     var u = window.circleUser;
