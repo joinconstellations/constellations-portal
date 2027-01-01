@@ -7,7 +7,7 @@
    Every live-data block hides itself if its call fails. */
 (function () {
   'use strict';
-  var VERSION = 'v2-0.7.6';
+  var VERSION = 'v2-0.7.7';
 
   var SP = { home: 2860046, nshome: 2860048, gath: 2860065, nsgath: 2867669 };
   var URLS = {
@@ -347,42 +347,19 @@
     pinnedWeek(SP.nshome).then(function (p) {
       root.querySelector('#v2-nsweek-post').innerHTML = p ? weekCard(p) : '';
     }).catch(function () {});
-    /* Monday of this week, Eastern time. */
-    var offset = (e.wd + 6) % 7;
-    var monday = new Date(Date.UTC(e.y, e.m - 1, e.d - offset, 12));
-    posts(SP.nsgath, 30).catch(function () { return []; }).then(function (rs) {
-      var list = evs(rs).filter(function (e) { return !hiddenEv(e.p); });
-      var rows = [];
-      for (var i = 0; i < 7; i++) {
-        var day = new Date(monday.getTime() + i * 864e5), wd = (i + 1) % 7;
-        var key = day.toISOString().slice(0, 10);
-        var items = [];
-        list.forEach(function (ev) {
-          var k = fmt(ev.starts, { year: 'numeric', month: '2-digit', day: '2-digit' });
-          var iso = k.slice(6, 10) + '-' + k.slice(0, 2) + '-' + k.slice(3, 5);
-          if (iso === key) items.push({ at: et(new Date(ev.starts)).min, html: '<span class="dot" style="background:var(--lg)"></span><a href="' +
-            esc(postUrl(ev.p)) + '">' + esc(time(ev.starts)) + ' ' + esc(ev.p.name) + '</a>' });
-        });
-        var cs = chatStart();
-        if (cs && key >= cs) CHAT.forEach(function (c) {
-          if (c.day === wd) items.push({ at: c.from, html: '<span class="dot" style="background:var(--nv)"></span><a href="' +
-            URLS.chat + '">North Star Chat Room, ' + esc(c.label) + '</a>' });
-        });
-        items.sort(function (a, b) { return a.at - b.at; });
-        var today = i === offset;
-        rows.push('<div class="dy' + (today ? ' today' : '') + '"><span class="dn">' +
-          DAYS[wd].slice(0, 3).toUpperCase() + '</span><div>' + (today ? '<div class="tag">TODAY</div>' : '') +
-          (items.length ? items.map(function (x) { return '<div class="it">' + x.html + '</div>'; }).join('')
-            : '<span class="none">Free day</span>') + '</div></div>');
-      }
-      var range = fmt(monday.toISOString(), { month: 'long', day: 'numeric' }) + ' to ' +
-        fmt(new Date(monday.getTime() + 6 * 864e5).toISOString(), { month: 'long', day: 'numeric' });
-      root.querySelector('#v2-wk').innerHTML = '<div class="card"><p class="lab">Your week</p><span class="h2">' +
-        esc(range) + '</span><div class="key">' + (chatStart() ? '<span><span class="dot" style="background:var(--nv)"></span>Chat Room</span>' : '') +
-        '<span><span class="dot" style="background:var(--lg)"></span>Event</span></div><div class="wk">' +
-        rows.join('') + '</div><p style="margin-top:12px"><a class="go" href="' + URLS.nscalendar +
-        '">See all North Star events →</a></p></div>';
-    });
+    posts(SP.nsgath, 30).then(function (rs) {
+      var list = evs(rs).filter(function (e) { return !hiddenEv(e.p); }).slice(0, 3);
+      if (!list.length) return;
+      root.querySelector('#v2-wk').innerHTML = '<div class="card"><p class="lab">Coming up</p>' +
+        list.map(function (e) {
+          var v = e.p.cover_image_variants || {};
+          var img = e.p.cover_image_url || e.p.cardview_thumbnail_url || v.large || v.medium || v.original || '';
+          return '<a class="ev" href="' + esc(postUrl(e.p)) + '">' +
+            (img ? '<span class="img" style="background-image:url(\'' + esc(img) + '\')"></span>' : '') + '<span><b>' +
+            esc(e.p.name) + '</b><span class="meta">' + esc(fmt(e.starts, { weekday: 'long', month: 'long', day: 'numeric' })) +
+            ' · ' + esc(time(e.starts)) + '</span></span></a>';
+        }).join('') + '<a class="go" href="' + URLS.nscalendar + '">See all North Star events →</a></div>';
+    }).catch(function () {});
   }
 
   /* ---------------------------------------------------------- North Star Discussion */
