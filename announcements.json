@@ -2,8 +2,9 @@
   "announcements": [
     {
       "tracks": ["main", "northstar"],
-      "title": "Member Coaching Session: 2027 Goals · Complimentary",
-      "text": "For the new year only, each member can book one complimentary one-on-one session to set goals for 2027 and plan the first steps toward them.",
+      "until": "2027-01-31",
+      "title": "Member Coaching Session: 2027 Goals · Complimentary in January",
+      "text": "During January only, each member can book one complimentary one-on-one session to set goals for 2027 and plan the first steps toward them.",
       "cta": "Book a Call",
       "url": "https://joinconstellations.as.me/"
     },
